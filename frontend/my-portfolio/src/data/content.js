@@ -6,7 +6,6 @@ import {
   Plug,
   Gauge,
   Database,
-  Globe,
   Rocket,
   Puzzle,
   Blocks,
@@ -15,6 +14,8 @@ import {
   Laptop,
   Filter,
   ShoppingBag,
+  Cloud,
+  Smartphone,
   Mail,
   Phone,
   MapPin,
@@ -23,8 +24,9 @@ import {
 
 export const NAV_LINKS = [
   { id: "about", label: "About" },
+  { id: "projects", label: "Work" },
+  { id: "experience", label: "Experience" },
   { id: "expertise", label: "Expertise" },
-  { id: "projects", label: "Projects" },
   { id: "reviews", label: "Reviews" },
   { id: "contact", label: "Contact" },
 ];
@@ -47,6 +49,9 @@ export const TAGS = [
 export const EXPERIENCE_ROLES = [
   {
     role: "MERN Stack Developer",
+    short: "MERN Stack",
+    summary: "Full-stack web apps from MongoDB schema to React UI, built and maintained for production workloads.",
+    highlights: ["REST APIs and third-party integrations", "Responsive React interfaces", "MongoDB modelling and query tuning"],
     company: "LevelUp Marketplace Software House",
     period: "2023 – 2026",
     points: [
@@ -59,6 +64,9 @@ export const EXPERIENCE_ROLES = [
   },
   {
     role: "GoHighLevel App & Automation Developer",
+    short: "GoHighLevel",
+    summary: "Custom marketplace apps and automations on GoHighLevel, from the OAuth 2.0 flow to deployed webhook handlers.",
+    highlights: ["OAuth 2.0 and HMAC-verified webhooks", "CRM dashboards and pipeline views", "Deployed on Vercel, Netlify and Render"],
     company: "LevelUp Marketplace Software House",
     period: "2023 – 2026",
     points: [
@@ -70,7 +78,28 @@ export const EXPERIENCE_ROLES = [
     ],
   },
   {
+    role: "Mobile App Developer",
+    short: "Mobile Apps",
+    company: "LevelUp Marketplace Software House",
+    period: "2023 – 2026",
+    summary: "Cross-platform iOS and Android apps in React Native, sharing one Node.js and MongoDB backend with the web product.",
+    highlights: ["React Native and Expo", "Shared Node.js and MongoDB backend", "From first screen to app-store release"],
+    points: [],
+  },
+  {
+    role: "Shopify Developer",
+    short: "Shopify",
+    company: "LevelUp Marketplace Software House",
+    period: "2023 – 2026",
+    summary: "Shopify store setup and customisation, from theme configuration to app integrations and storefront optimisation.",
+    highlights: ["Theme configuration and custom sections", "App integrations", "Conversion-focused storefronts"],
+    points: [],
+  },
+  {
     role: "WordPress Developer",
+    short: "WordPress",
+    summary: "Client websites with custom themes, plugin integrations and performance tuning.",
+    highlights: ["Custom theme development", "Plugin integration", "Performance and content management"],
     company: "LevelUp Marketplace Software House",
     period: "2023 – 2026",
     points: [
@@ -78,114 +107,143 @@ export const EXPERIENCE_ROLES = [
       "Customized layouts, optimized site performance, and handled content management for clients.",
     ],
   },
+  {
+    role: "SaaS Product Developer",
+    short: "SaaS Products",
+    company: "LevelUp Marketplace Software House",
+    period: "2023 – 2026",
+    summary: "Multi-tenant SaaS products built end to end, with subscription billing and dashboards that grow with the customer base.",
+    highlights: ["Authentication and multi-tenancy", "Stripe subscription billing", "Role-based dashboards"],
+    points: [],
+  },
 ];
 
 export const EXPERTISE_CARDS = [
   {
     icon: Code2,
     title: "Frontend Development",
+    tools: ["React.js", "Next.js", "Vue.js", "TypeScript", "TailwindCss", "Bootstrap"],
     desc: "Responsive, accessible React interfaces with modern CSS, built for real production traffic — not just demos.",
   },
   {
     icon: Server,
     title: "Backend Development",
+    tools: ["Node.js", "Express.js", "REST APIs", "OAuth 2.0"],
     desc: "Node.js & Express APIs with clean routing, middleware, JWT/OAuth auth, and structured error handling.",
   },
   {
     icon: Layers,
     title: "MERN Stack",
+    tools: ["MongoDB Atlas", "Express.js", "React.js", "Node.js"],
     desc: "End-to-end delivery across MongoDB, Express, React, and Node — from schema to deployed UI.",
   },
   {
     icon: Palette,
     title: "UI/UX",
+    tools: ["React.js", "TailwindCss", "Bootstrap"],
     desc: "Interfaces designed around clarity and flow, with attention to spacing, hierarchy, and motion.",
   },
   {
     icon: Plug,
     title: "API Integration",
+    tools: ["OAuth 2.0", "Webhooks", "REST APIs", "GoHighLevel"],
     desc: "OAuth 2.0 flows, HMAC-verified webhooks, and third-party integrations (Stripe, Twilio, GHL, and more).",
   },
   {
     icon: Gauge,
     title: "Performance Optimization",
+    tools: ["MongoDB Atlas", "React.js", "Next.js"],
     desc: "Query and index tuning, efficient re-renders, and lean bundles for fast, reliable apps at scale.",
   },
   {
     icon: Database,
     title: "Database Design",
+    tools: ["MongoDB Atlas"],
     desc: "MongoDB schema design, Mongoose modeling, aggregation pipelines, and indexing for production workloads.",
   },
   {
     icon: Rocket,
     title: "Deployment",
+    tools: ["Render / Vercel / Netlify"],
     desc: "CI/CD-friendly deployments across Render, Vercel, and Netlify with environment-safe configuration.",
   },
 ];
 
+// Project deck, strongest first. Optional fields per card:
+//   image — import a screenshot from ../assets and set it here; it fills the top of the card.
+//   link  — { label: "View code" | "Visit site", href } for a specific repo or live site.
+//           Leave it out for private client work: the card then says "Walkthrough on request".
+//   year  — only if it's accurate.
 export const PROJECTS = [
   {
-    icon: Layers,
-    title: "Custom Software Solutions",
-    desc: "End-to-end custom software built to solve specific business problems — from requirements and architecture to deployment, with a focus on scalability and maintainability.",
-    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
-    github: "https://github.com/shamrozamalik2",
-  },
-  {
-    icon: Puzzle,
-    title: "GHL Custom Widgets",
-    desc: "Embeddable, customizable widgets for GoHighLevel — real-time editable content, colors, and layout, embedded into client sites and sub-accounts via a lightweight script tag.",
-    stack: ["React.js", "Node.js", "GHL API", "HTML/CSS/JS"],
-    github: "https://github.com/shamrozamalik2",
-  },
-  {
-    icon: Laptop,
-    title: "Custom Website Development",
-    desc: "Full-stack custom websites built from scratch on the MERN stack — responsive UI, RESTful APIs, and database design — deployed on cloud platforms with CI/CD pipelines.",
-    stack: ["React", "Node.js", "MongoDB", "Vercel", "Render"],
-    github: "https://github.com/shamrozamalik2",
-  },
-  {
     icon: Settings2,
+    type: "GHL marketplace app",
     title: "GHL Marketplace Apps",
     desc: "Production GHL marketplace apps with OAuth 2.0, HMAC-verified webhooks, custom workflow actions, auto-refreshing token lifecycle, and Winston logging.",
     stack: ["Node.js", "Express.js", "GHL API", "OAuth 2.0", "Webhooks"],
-    github: "https://github.com/shamrozamalik2",
+  },
+  {
+    icon: Cloud,
+    type: "SaaS",
+    title: "SaaS Product Development",
+    desc: "Multi-tenant SaaS products built end to end: authentication, subscription billing, role-based dashboards, and an API that grows with the customer base.",
+    stack: ["React.js", "Node.js", "MongoDB", "Stripe"],
+  },
+  {
+    icon: Puzzle,
+    type: "GHL widget",
+    title: "GHL Custom Widgets",
+    desc: "Embeddable, customizable widgets for GoHighLevel — real-time editable content, colors, and layout, embedded into client sites and sub-accounts via a lightweight script tag.",
+    stack: ["React.js", "Node.js", "GHL API", "HTML/CSS/JS"],
+  },
+  {
+    icon: Smartphone,
+    type: "Mobile app",
+    title: "Mobile App Development",
+    desc: "Cross-platform iOS and Android apps in React Native, sharing the same Node.js and MongoDB backend as the web product, from first screen to app-store release.",
+    stack: ["React Native", "Expo", "Node.js", "MongoDB"],
   },
   {
     icon: Workflow,
+    type: "GHL automation",
     title: "GHL Automations & Integrations",
     desc: "Advanced GoHighLevel automation and third-party integrations — triggers, campaigns, pipelines, and CRM workflows connecting GHL to external tools and reducing manual client effort.",
     stack: ["GoHighLevel", "REST APIs", "Webhooks", "Automation"],
-    github: "https://github.com/shamrozamalik2",
+  },
+  {
+    icon: Layers,
+    type: "Full-stack MERN",
+    title: "Custom Software Solutions",
+    desc: "End-to-end custom software built to solve specific business problems — from requirements and architecture to deployment, with a focus on scalability and maintainability.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
   },
   {
     icon: Filter,
+    type: "GHL funnels",
     title: "GHL Custom Themes & Funnels",
     desc: "Custom GoHighLevel themes and funnel builds using injected scripts and custom buttons/add-ons — responsive layouts, CSS overrides, custom sections, and client-facing dashboards.",
     stack: ["GoHighLevel", "JavaScript", "CSS", "Custom Scripts"],
-    github: "https://github.com/shamrozamalik2",
-  },
-  {
-    icon: ShoppingBag,
-    title: "Shopify Store Development",
-    desc: "Shopify store setup and customization — theme configuration, custom sections, app integrations, and storefront optimization for conversion-focused e-commerce experiences.",
-    stack: ["Shopify", "Liquid", "JavaScript", "CSS"],
-    github: "https://github.com/shamrozamalik2",
-  },
-  {
-    icon: Globe,
-    title: "WordPress Development",
-    desc: "Custom WordPress sites and theme customization — page builder integrations, plugin configuration, and performance-tuned builds for client and business websites.",
-    stack: ["WordPress", "PHP", "Elementor/WPBakery", "CSS"],
-    github: "https://github.com/shamrozamalik2",
   },
   {
     icon: Blocks,
+    type: "Browser extension",
     title: "Custom Chrome Extensions",
     desc: "Fully functional Chrome extensions for workflow automation, UI enhancements, and productivity tools — from manifest configuration to production publishing.",
     stack: ["JavaScript", "Chrome APIs", "HTML/CSS", "Node.js"],
-    github: "https://github.com/shamrozamalik2",
+  },
+  {
+    icon: Laptop,
+    type: "Website",
+    title: "Custom Website Development",
+    desc: "Full-stack custom websites built from scratch on the MERN stack — responsive UI, RESTful APIs, and database design — deployed on cloud platforms with CI/CD pipelines.",
+    stack: ["React", "Node.js", "MongoDB", "Vercel", "Render"],
+  },
+  {
+    icon: ShoppingBag,
+    type: "E-commerce & CMS",
+    title: "Shopify & WordPress Development",
+    desc: "Shopify stores and WordPress sites set up and customised: theme configuration, custom sections, plugin and app integrations, and performance tuning for conversion-focused builds.",
+    stack: ["Shopify", "Liquid", "WordPress", "PHP", "Elementor"],
   },
 ];
 

@@ -1,77 +1,70 @@
-import { Briefcase, GitBranch, Link } from "lucide-react";
-import { NAV_LINKS, SOCIALS, CONTACT_INFO } from "../data/content";
+import { useEffect, useRef } from "react";
+import Reveal from "./Reveal";
+import { CONTACT_INFO, SOCIALS } from "../data/content";
 
-const SOCIAL_ICONS = { linkedin: Link, github: GitBranch, upwork: Briefcase };
+const email = CONTACT_INFO.find((c) => c.label === "Email");
+const linkedin = SOCIALS.find((s) => s.key === "linkedin");
+
+// Scales the closing wordmark to the full page width; CSS then nudges it down so the page edge crops it.
+function useFitWidth(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "100px";
+      const w = el.getBoundingClientRect().width;
+      if (w) el.style.fontSize = `${(100 * document.documentElement.clientWidth * 0.96) / w}px`;
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [ref]);
+}
 
 export default function Footer() {
-  const email = CONTACT_INFO.find((c) => c.label === "Email");
+  const bigRef = useRef(null);
+  useFitWidth(bigRef);
 
   return (
-    <footer className="relative border-t border-white/5 bg-[#050505]">
-      <div className="max-w-6xl mx-auto px-6 py-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
-          <div>
-            <span className="font-serif text-2xl text-white block mb-3">Shamroza Falak</span>
-            <p className="text-sm text-neutral-500 leading-relaxed max-w-[220px]">
-              MERN Stack &amp; GoHighLevel developer building production-grade web applications.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-[10px] uppercase tracking-widest text-neutral-500 mb-4">Sections</p>
-            <ul className="space-y-2.5">
-              {NAV_LINKS.map((l) => (
-                <li key={l.id}>
-                  <a href={`#${l.id}`} className="text-sm text-neutral-400 hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-[10px] uppercase tracking-widest text-neutral-500 mb-4">Connect</p>
-            <ul className="space-y-2.5">
-              {SOCIALS.map((s) => {
-                const Icon = SOCIAL_ICONS[s.key];
-                return (
-                  <li key={s.label}>
-                    <a
-                      href={s.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                    >
-                      <Icon size={14} /> {s.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-[10px] uppercase tracking-widest text-neutral-500 mb-4">Get In Touch</p>
-            <a href={email.href} className="text-sm text-neutral-400 hover:text-white transition-colors duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] break-words">
-              {email.val}
-            </a>
-          </div>
-        </div>
-
-        <div className="pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-neutral-600">
-            © {new Date().getFullYear()} Shamroza Falak · MERN Stack &amp; GHL Developer
+    <footer className="border-t border-hair pt-[clamp(88px,11vw,150px)] overflow-hidden">
+      <div className="wrap close-top">
+        <Reveal className="grid gap-4 min-w-0">
+          <p className="eyebrow">Available for work</p>
+          <h2 data-split className="h2">Have a project in mind? Let's build it.</h2>
+          <p className="fine">
+            {email.val} · Usually replies within 24 hours
           </p>
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-400">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
-            Available for Work
-          </div>
+        </Reveal>
+        <Reveal className="btns">
+          <a className="btn btn-solid" href="#contact">
+            Send a message
+          </a>
+          <a className="btn" href={linkedin.link} target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+        </Reveal>
+      </div>
+
+      <div className="border-t border-hair">
+        <div className="wrap foot label">
+          <span>© {new Date().getFullYear()} Shamroza Falak · MERN Stack &amp; GHL Developer</span>
+          <span className="flex gap-5">
+            {SOCIALS.map((s) => (
+              <a key={s.key} href={s.link} target="_blank" rel="noopener noreferrer">
+                {s.label}
+              </a>
+            ))}
+          </span>
+          <a href="#top">Back to top ↑</a>
         </div>
       </div>
+
+      <p className="big" aria-hidden="true">
+        <span ref={bigRef}>
+          Shamroza<i>.</i>
+        </span>
+      </p>
     </footer>
   );
 }

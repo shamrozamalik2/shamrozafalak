@@ -1,17 +1,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CircleCheck, Star, X } from "lucide-react";
-import GlassCard from "./GlassCard";
-import ShinyButton from "./ShinyButton";
-import { supabase } from "../lib/supabaseClient";
+import { createReview } from "../lib/reviewsApi";
 
-const EASE = [0.23, 1, 0.32, 1];
+const EASE = [0.22, 0.8, 0.2, 1];
 
-const inputClass =
-  "w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder-neutral-600 outline-none transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] focus:border-violet-400/50 focus:bg-white/[0.05]";
-
-export default function ShareExperienceModal({ open, onClose }) {
-  const [form, setForm] = useState({ name: "", role: "", quote: "" });
+export default function ShareExperienceModal({ open, onClose, onCreated }) {
+  const [form, setForm] = useState({ name: "", role: "", quote: "", website: "" });
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
   const [sending, setSending] = useState(false);
@@ -21,7 +16,7 @@ export default function ShareExperienceModal({ open, onClose }) {
   const change = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const reset = () => {
-    setForm({ name: "", role: "", quote: "" });
+    setForm({ name: "", role: "", quote: "", website: "" });
     setRating(5);
     setDone(false);
     setError("");
@@ -34,26 +29,17 @@ export default function ShareExperienceModal({ open, onClose }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!supabase) {
-      setError("Reviews aren't connected yet — please try again later.");
-      return;
-    }
     setSending(true);
     setError("");
-    const { error: insertError } = await supabase.from("reviews").insert([
-      {
-        name: form.name.trim(),
-        role: form.role.trim() || null,
-        quote: form.quote.trim(),
-        rating,
-      },
-    ]);
-    setSending(false);
-    if (insertError) {
-      setError("Something went wrong submitting your review. Please try again.");
-      return;
+    try {
+      const review = await createReview({ ...form, rating });
+      onCreated?.(review);
+      setDone(true);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSending(false);
     }
-    setDone(true);
   };
 
   return (
@@ -64,128 +50,140 @@ export default function ShareExperienceModal({ open, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[999] flex items-center justify-center p-6"
+          className="fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="review-dialog-h"
         >
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={handleClose} />
+          <div className="absolute inset-0 bg-ground/85 backdrop-blur-sm" onClick={handleClose} />
 
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="relative w-full max-w-lg"
+            data-lenis-prevent
+            className="sheet relative w-full max-w-lg max-h-[calc(100svh-32px)] overflow-y-auto"
           >
-            <GlassCard hover={false} className="!bg-[#0d0d10] !border-white/10">
-              <button
-                onClick={handleClose}
-                aria-label="Close"
-                className="absolute top-6 right-6 text-neutral-500 hover:text-white transition-colors duration-300"
-              >
-                <X size={18} />
-              </button>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close"
+              className="absolute top-5 right-5 text-ink-2 hover:text-ink transition-colors duration-300"
+            >
+              <X size={18} />
+            </button>
 
-              {done ? (
-                <div className="text-center py-8">
-                  <CircleCheck size={40} className="mx-auto text-emerald-400 mb-4" />
-                  <h3 className="font-serif text-2xl text-white mb-2">Thank you!</h3>
-                  <p className="text-neutral-400 text-sm mb-8">
-                    Your review is live — it just joined the wall of feedback below.
-                  </p>
-                  <ShinyButton as="button" onClick={handleClose} type="button">
-                    Done
-                  </ShinyButton>
-                </div>
-              ) : (
-                <>
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-violet-300">
-                    Share Your Experience
-                  </span>
-                  <h3 className="font-serif text-2xl text-white mt-2 mb-1">Leave a Review</h3>
-                  <p className="text-sm text-neutral-500 mb-7">
-                    Worked with me on a project? I'd love to hear how it went.
-                  </p>
+            {done ? (
+              <div className="text-center py-8">
+                <CircleCheck size={36} className="mx-auto text-lime mb-4" />
+                <h3 id="review-dialog-h" className="font-display text-2xl font-bold tracking-tight mb-2">
+                  Thank you!
+                </h3>
+                <p className="text-ink-2 text-sm mb-8">Your review is live and has joined the others on the page.</p>
+                <button type="button" onClick={handleClose} className="btn btn-solid">
+                  Done
+                </button>
+              </div>
+            ) : (
+              <>
+                <p className="eyebrow">Share your experience</p>
+                <h3 id="review-dialog-h" className="font-display text-2xl font-bold tracking-tight mt-3 mb-1">
+                  Leave a review
+                </h3>
+                <p className="text-sm text-ink-2 mb-7">Worked with me on a project? I'd love to hear how it went.</p>
 
-                  <form onSubmit={submit} className="space-y-5">
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
-                          Name
-                        </label>
-                        <input
-                          name="name"
-                          value={form.name}
-                          onChange={change}
-                          placeholder="Jane Doe"
-                          required
-                          maxLength={80}
-                          className={inputClass}
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
-                          Role / Company
-                        </label>
-                        <input
-                          name="role"
-                          value={form.role}
-                          onChange={change}
-                          placeholder="Founder, Acme Inc."
-                          maxLength={120}
-                          className={inputClass}
-                        />
-                      </div>
-                    </div>
-
+                <form onSubmit={submit} className="grid gap-5">
+                  <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+                    <label htmlFor="rv-website">Leave this field empty</label>
+                    <input
+                      id="rv-website"
+                      name="website"
+                      value={form.website}
+                      onChange={change}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
-                        Rating
+                      <label htmlFor="rv-name" className="label block mb-2">
+                        Name
                       </label>
-                      <div className="flex gap-1.5" onMouseLeave={() => setHoverRating(0)}>
-                        {[1, 2, 3, 4, 5].map((n) => (
-                          <button
-                            key={n}
-                            type="button"
-                            onClick={() => setRating(n)}
-                            onMouseEnter={() => setHoverRating(n)}
-                            aria-label={`Rate ${n} out of 5`}
-                            className="p-0.5"
-                          >
-                            <Star
-                              size={24}
-                              className={
-                                n <= (hoverRating || rating) ? "fill-cyan-400 text-cyan-400" : "text-white/15"
-                              }
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
-                        Your Review
-                      </label>
-                      <textarea
-                        name="quote"
-                        value={form.quote}
+                      <input
+                        id="rv-name"
+                        name="name"
+                        value={form.name}
                         onChange={change}
-                        placeholder="What was it like working together?"
+                        placeholder="Jane Doe"
                         required
-                        maxLength={500}
-                        rows={4}
-                        className={`${inputClass} resize-none`}
+                        maxLength={80}
+                        className="field"
                       />
                     </div>
+                    <div>
+                      <label htmlFor="rv-role" className="label block mb-2">
+                        Role / Company
+                      </label>
+                      <input
+                        id="rv-role"
+                        name="role"
+                        value={form.role}
+                        onChange={change}
+                        placeholder="Founder, Acme Inc."
+                        maxLength={120}
+                        className="field"
+                      />
+                    </div>
+                  </div>
 
-                    <ShinyButton as="button" type="submit" className="w-full justify-center" disabled={sending}>
-                      {sending ? "Submitting..." : "Submit Review"}
-                    </ShinyButton>
+                  <div>
+                    <span className="label block mb-2">Rating</span>
+                    <div className="flex gap-1.5" onMouseLeave={() => setHoverRating(0)}>
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => setRating(n)}
+                          onMouseEnter={() => setHoverRating(n)}
+                          aria-label={`Rate ${n} out of 5`}
+                          aria-pressed={rating === n}
+                          className="p-0.5"
+                        >
+                          <Star
+                            size={22}
+                            className={n <= (hoverRating || rating) ? "fill-lime text-lime" : "text-hair-strong"}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-                    {error && <p className="text-sm text-red-400 text-center">{error}</p>}
-                  </form>
-                </>
-              )}
-            </GlassCard>
+                  <div>
+                    <label htmlFor="rv-quote" className="label block mb-2">
+                      Your review
+                    </label>
+                    <textarea
+                      id="rv-quote"
+                      name="quote"
+                      value={form.quote}
+                      onChange={change}
+                      placeholder="What was it like working together?"
+                      required
+                      maxLength={500}
+                      rows={4}
+                      className="field resize-none"
+                    />
+                  </div>
+
+                  <button type="submit" className="btn btn-solid w-full" disabled={sending}>
+                    {sending ? "Submitting..." : "Submit review"}
+                  </button>
+
+                  {error && <p className="text-sm text-ink text-center">{error}</p>}
+                </form>
+              </>
+            )}
           </motion.div>
         </motion.div>
       )}

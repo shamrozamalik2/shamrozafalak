@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: shamroza-portfolio
+    runtime: static
+    rootDir: frontend/my-portfolio
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      # URL of the reviews API service below, e.g. https://shamroza-portfolio-api.onrender.com
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_EMAILJS_SERVICE_ID
+        sync: false
+      - key: VITE_EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: VITE_EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  - type: web
+    name: shamroza-portfolio-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # MongoDB Atlas connection string. Required: the API won't start without it in production.
+      - key: MONGODB_URI
+        sync: false
+      # The portfolio's public URL(s), comma-separated, e.g. https://shamroza-portfolio.onrender.com
+      - key: CORS_ORIGIN
+        sync: false
