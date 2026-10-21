@@ -49,7 +49,7 @@ export default function Contact() {
                 <dt className="label">{it.label}</dt>
                 <dd className="text-ink break-words">
                   {it.href ? (
-                    <a href={it.href} className="hover:text-lime transition-colors duration-300">
+                    <a href={it.href} className="inline-block max-w-full py-1.5 -my-1.5 [overflow-wrap:anywhere] hover:text-lime transition-colors duration-300">
                       {it.val}
                     </a>
                   ) : (

@@ -6,8 +6,9 @@ import { PROJECTS, SOCIALS } from "../data/content";
 const GITHUB = SOCIALS.find((s) => s.key === "github")?.link;
 const pad = (n) => String(n).padStart(2, "0");
 
-// Each card further down the stack sits a little across, up, smaller and turned.
-const stackTransform = (i) => `translate(${i * 12}px, ${-i * 11}px) scale(${1 - i * 0.045}) rotate(${-i * 2.2}deg)`;
+// Each card further down the stack sits a little across, up, smaller and turned. Offsets are a
+// percentage of the card, so the stack keeps its shape and still fits on a narrow phone.
+const stackTransform = (i) => `translate(${i * 3}%, ${-i * 2.8}%) scale(${1 - i * 0.045}) rotate(${-i * 2.2}deg)`;
 
 // The work as a physical stack: drag the top card past ~10% of the deck width and it's thrown
 // off with a lift and a roll, then re-stacks underneath. Arrow keys do the same when focused.
