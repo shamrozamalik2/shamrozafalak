@@ -4,6 +4,8 @@ import Reveal from "./Reveal";
 import ShareExperienceModal from "./ShareExperienceModal";
 import { fetchReviews } from "../lib/reviewsApi";
 
+const MIN_FOR_CAROUSEL = 4;
+
 const MASK_STYLE = {
   maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
   WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
@@ -54,7 +56,9 @@ export default function Reviews() {
     if (review?.id) setReviews((prev) => [review, ...prev]);
   };
 
-  const loopItems = reviews.length > 0 ? [...reviews, ...reviews] : [];
+  // The scrolling carousel needs two copies of the list to loop seamlessly, which only looks right
+  // once there are enough reviews to fill the screen. Below that, show each review once, standing still.
+  const scrolling = reviews.length >= MIN_FOR_CAROUSEL;
 
   return (
     <section id="reviews" className="section" aria-labelledby="reviews-h">
@@ -83,11 +87,26 @@ export default function Reviews() {
         )}
       </div>
 
-      {reviews.length > 0 && (
+      {scrolling && (
         <div className="w-full overflow-hidden" style={MASK_STYLE}>
-          <div className="marquee-track gap-5 pr-5">
-            {loopItems.map((review, i) => (
-              <ReviewCard key={`${review.id}-${i}`} review={review} />
+          <div className="marquee-track">
+            {/* The second copy exists only for the loop, so screen readers skip it. */}
+            {[false, true].map((copy) => (
+              <div key={String(copy)} className="flex gap-5 pr-5" aria-hidden={copy || undefined}>
+                {reviews.map((review) => (
+                  <ReviewCard key={review.id} review={review} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {!scrolling && reviews.length > 0 && (
+        <div className="wrap">
+          <div className="flex flex-wrap gap-5">
+            {reviews.map((review) => (
+              <ReviewCard key={review.id} review={review} />
             ))}
           </div>
         </div>
