@@ -15,12 +15,23 @@ import {
   Filter,
   ShoppingBag,
   Cloud,
+  Store,
   Smartphone,
   Mail,
   Phone,
   MapPin,
   Clock,
 } from "lucide-react";
+import { PBC } from "./probusiness";
+import ghlWidgetImg from "../assets/work/ghl-widget-store-locator.webp";
+import ghlWorkflowImg from "../assets/work/ghl-workflow-builder.webp";
+import ghlAppLogsImg from "../assets/work/ghl-app-execution-logs.webp";
+import ghlThemeImg from "../assets/work/ghl-theme-builder.webp";
+import mobileAppImg from "../assets/work/mobile-app-home.webp";
+import websiteImg from "../assets/work/custom-website-devices.webp";
+import shopifyImg from "../assets/work/shopify-local-store.webp";
+import customSoftwareImg from "../assets/work/custom-software.webp";
+import chromeExtImg from "../assets/work/chrome-extensions.webp";
 
 export const NAV_LINKS = [
   { id: "about", label: "About" },
@@ -170,15 +181,27 @@ export const EXPERTISE_CARDS = [
 ];
 
 // Project deck, strongest first. Optional fields per card:
+//   imageFit — "contain" to show a tall screenshot (e.g. a phone screen) whole instead of cropped.
+//   imagePosition — which part of a cropped screenshot to show, e.g. "center 62%".
 //   image — import a screenshot from ../assets and set it here; it fills the top of the card.
 //   link  — { label: "View code" | "Visit site", href } for a specific repo or live site.
 //           Leave it out for private client work: the card then says "Walkthrough on request".
 //   year  — only if it's accurate.
 export const PROJECTS = [
   {
+    icon: Store,
+    type: "SaaS · POS",
+    title: PBC.name,
+    desc: PBC.summary,
+    stack: PBC.tech,
+    image: PBC.images.dashboardMonth,
+    link: { label: "Case study", href: PBC.path },
+  },
+  {
     icon: Settings2,
     type: "GHL marketplace app",
     title: "GHL Marketplace Apps",
+    image: ghlAppLogsImg,
     desc: "Production GHL marketplace apps with OAuth 2.0, HMAC-verified webhooks, custom workflow actions, auto-refreshing token lifecycle, and Winston logging.",
     stack: ["Node.js", "Express.js", "GHL API", "OAuth 2.0", "Webhooks"],
   },
@@ -186,6 +209,7 @@ export const PROJECTS = [
     icon: Cloud,
     type: "SaaS",
     title: "SaaS Product Development",
+    image: PBC.images.posTerminal, // ProBusinessCloud POS terminal, one of the SaaS products built
     desc: "Multi-tenant SaaS products built end to end: authentication, subscription billing, role-based dashboards, and an API that grows with the customer base.",
     stack: ["React.js", "Node.js", "MongoDB", "Stripe"],
   },
@@ -193,6 +217,7 @@ export const PROJECTS = [
     icon: Puzzle,
     type: "GHL widget",
     title: "GHL Custom Widgets",
+    image: ghlWidgetImg,
     desc: "Embeddable, customizable widgets for GoHighLevel — real-time editable content, colors, and layout, embedded into client sites and sub-accounts via a lightweight script tag.",
     stack: ["React.js", "Node.js", "GHL API", "HTML/CSS/JS"],
   },
@@ -200,6 +225,8 @@ export const PROJECTS = [
     icon: Smartphone,
     type: "Mobile app",
     title: "Mobile App Development",
+    image: mobileAppImg,
+    imageFit: "contain", // a tall phone screen: show it whole instead of cropping
     desc: "Cross-platform iOS and Android apps in React Native, sharing the same Node.js and MongoDB backend as the web product, from first screen to app-store release.",
     stack: ["React Native", "Expo", "Node.js", "MongoDB"],
   },
@@ -207,6 +234,8 @@ export const PROJECTS = [
     icon: Workflow,
     type: "GHL automation",
     title: "GHL Automations & Integrations",
+    image: ghlWorkflowImg,
+    imagePosition: "center 62%", // the workflow steps sit below the empty trigger area
     desc: "Advanced GoHighLevel automation and third-party integrations — triggers, campaigns, pipelines, and CRM workflows connecting GHL to external tools and reducing manual client effort.",
     stack: ["GoHighLevel", "REST APIs", "Webhooks", "Automation"],
   },
@@ -214,6 +243,8 @@ export const PROJECTS = [
     icon: Layers,
     type: "Full-stack MERN",
     title: "Custom Software Solutions",
+    image: customSoftwareImg,
+    imagePosition: "center 30%",
     desc: "End-to-end custom software built to solve specific business problems — from requirements and architecture to deployment, with a focus on scalability and maintainability.",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
   },
@@ -221,6 +252,7 @@ export const PROJECTS = [
     icon: Filter,
     type: "GHL funnels",
     title: "GHL Custom Themes & Funnels",
+    image: ghlThemeImg,
     desc: "Custom GoHighLevel themes and funnel builds using injected scripts and custom buttons/add-ons — responsive layouts, CSS overrides, custom sections, and client-facing dashboards.",
     stack: ["GoHighLevel", "JavaScript", "CSS", "Custom Scripts"],
   },
@@ -228,6 +260,8 @@ export const PROJECTS = [
     icon: Blocks,
     type: "Browser extension",
     title: "Custom Chrome Extensions",
+    image: chromeExtImg,
+    imagePosition: "center 52%",
     desc: "Fully functional Chrome extensions for workflow automation, UI enhancements, and productivity tools — from manifest configuration to production publishing.",
     stack: ["JavaScript", "Chrome APIs", "HTML/CSS", "Node.js"],
   },
@@ -235,6 +269,8 @@ export const PROJECTS = [
     icon: Laptop,
     type: "Website",
     title: "Custom Website Development",
+    image: websiteImg,
+    imageFit: "contain", // device mockup on a transparent background: show all three screens
     desc: "Full-stack custom websites built from scratch on the MERN stack — responsive UI, RESTful APIs, and database design — deployed on cloud platforms with CI/CD pipelines.",
     stack: ["React", "Node.js", "MongoDB", "Vercel", "Render"],
   },
@@ -242,6 +278,7 @@ export const PROJECTS = [
     icon: ShoppingBag,
     type: "E-commerce & CMS",
     title: "Shopify & WordPress Development",
+    image: shopifyImg,
     desc: "Shopify stores and WordPress sites set up and customised: theme configuration, custom sections, plugin and app integrations, and performance tuning for conversion-focused builds.",
     stack: ["Shopify", "Liquid", "WordPress", "PHP", "Elementor"],
   },

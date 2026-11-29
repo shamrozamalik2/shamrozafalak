@@ -38,7 +38,8 @@ function useFitWidth(ref) {
   }, [ref]);
 }
 
-export default function Footer() {
+// `base` is "/" on other pages, so sitemap links lead back to the home page.
+export default function Footer({ base = "" }) {
   const bigRef = useRef(null);
   useFitWidth(bigRef);
 
@@ -58,7 +59,7 @@ export default function Footer() {
           <ul>
             {NAV_LINKS.map((l) => (
               <li key={l.id}>
-                <a href={`#${l.id}`}>{l.label}</a>
+                <a href={`${base}#${l.id}`}>{l.label}</a>
               </li>
             ))}
           </ul>
