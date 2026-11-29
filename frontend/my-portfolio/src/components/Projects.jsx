@@ -138,7 +138,14 @@ function ProjectDeck({ projects }) {
               {/* Screenshot when there is one; until then a blueprint panel, so the card still looks finished. */}
               <div className="card-media">
                 {p.image ? (
-                  <img src={p.image} alt={`${p.title} screenshot`} draggable="false" />
+                  <img
+                    src={p.image}
+                    alt={`${p.title} screenshot`}
+                    draggable="false"
+                    loading="lazy"
+                    className={p.imageFit === "contain" ? "is-contain" : undefined}
+                    style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
+                  />
                 ) : (
                   <>
                     <span className="card-num" aria-hidden="true">
@@ -160,7 +167,11 @@ function ProjectDeck({ projects }) {
                 <p className="card-desc">{p.desc}</p>
                 <p className="card-stack">{p.stack.join(" · ")}</p>
                 {p.link ? (
-                  <a className="card-link" href={p.link.href} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="card-link"
+                    href={p.link.href}
+                    {...(p.link.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  >
                     {p.link.label} ↗
                   </a>
                 ) : (

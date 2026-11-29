@@ -4,6 +4,7 @@ import Cursor from "./components/Cursor";
 import NavPill from "./components/NavPill";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import FeaturedProduct from "./components/FeaturedProduct";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Expertise from "./components/Expertise";
@@ -22,6 +23,7 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <FeaturedProduct />
         <Projects />
         <Experience />
         <Expertise />

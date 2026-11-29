@@ -34,4 +34,4 @@ export default defineConfig([
       'react/no-unescaped-entities': 'off',
     },
   },
-])
+]);
