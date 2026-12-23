@@ -10,10 +10,12 @@ import Reviews from "../components/Reviews";
 import ContactForm from "../components/ContactForm";
 import { SmallProjects } from "../components/Project";
 import ProcessSteps from "../components/ProcessSteps";
+import Toolkit from "../components/Toolkit";
+import { ExperienceSummary } from "../components/ExperienceCards";
 import Faq from "../components/Faq";
 import StaggerText from "../components/ui/stagger-text";
 import { CONTACT_INFO, TAGS } from "../data/content";
-import { EDUCATION, JOBS, SERVICES, SKILLS, VENTURE, pageHref } from "../data/site";
+import { SERVICES, pageHref } from "../data/site";
 
 const SERVICE_ICONS = { mern: Layers, saas: Store, ghl: Workflow, websites: Globe };
 const contact = (label) => CONTACT_INFO.find((c) => c.label === label);
@@ -100,24 +102,7 @@ export default function Home() {
 
       <ProcessSteps />
 
-      {/* Toolkit */}
-      <section className="toolkit tone-dark" aria-labelledby="home-tools-h">
-        <div className="wrap toolkit-in">
-          <h2 id="home-tools-h" className="h2">
-            The toolkit
-          </h2>
-          <dl className="toolkit-grid">
-            {SKILLS.map((g) => (
-              <div key={g.group}>
-                <dt>{g.group}</dt>
-                {g.items.map((t) => (
-                  <dd key={t}>{t}</dd>
-                ))}
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <Toolkit />
 
       {/* Experience */}
       <section className="section" aria-labelledby="home-xp-h">
@@ -130,34 +115,7 @@ export default function Home() {
               Full experience
             </a>
           </div>
-          <ol className="hxp">
-            <li>
-              <p className="hxp-when">Now</p>
-              <h3 className="hxp-place">{VENTURE.place}</h3>
-              <div className="hxp-text">
-                <p>{VENTURE.title}</p>
-                <p className="muted">{VENTURE.note}</p>
-              </div>
-            </li>
-            {JOBS.map((j) => (
-              <li key={j.company + j.period}>
-                <p className="hxp-when">{j.period}</p>
-                <h3 className="hxp-place">{j.company}</h3>
-                <div className="hxp-text">
-                  <p>Developer</p>
-                  <p className="muted">Worked across {j.roles.map((r) => r.short).join(", ")}.</p>
-                </div>
-              </li>
-            ))}
-            <li>
-              <p className="hxp-when">Education</p>
-              <h3 className="hxp-place">{EDUCATION.place}</h3>
-              <div className="hxp-text">
-                <p>{EDUCATION.title}</p>
-                <p className="muted">{EDUCATION.note}</p>
-              </div>
-            </li>
-          </ol>
+          <ExperienceSummary />
         </div>
       </section>
 
