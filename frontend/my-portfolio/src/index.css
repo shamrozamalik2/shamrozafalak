@@ -556,21 +556,23 @@
     .pcards--rail .pcard { flex: 0 0 82%; height: auto; scroll-snap-align: start; }
   }
 
-  /* Home: toolkit, experience and FAQ */
-  .toolkit { position: relative; overflow: hidden; isolation: isolate; margin-inline: clamp(8px, 1.4vw, 20px); border-radius: clamp(24px, 3vw, 44px); }
-  .toolkit::before { content: ""; position: absolute; z-index: -1; right: 4%; top: 0; width: clamp(150px, 20vw, 300px); aspect-ratio: 1; border-radius: 50%; transform: translateY(-56%); background: linear-gradient(180deg, #DE2A18, #F2541B 52%, #FF8E2E); box-shadow: 0 0 140px rgb(242 84 27 / 0.4); }
-  .toolkit-in { display: grid; gap: clamp(28px, 4vw, 56px); padding-block: clamp(48px, 6vw, 84px); }
-  .toolkit-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px; }
-  .toolkit-grid dt { margin-bottom: 10px; color: #FF7A45; font: 600 15px/1.3 var(--font-display); }
-  .toolkit-grid dd { font: 500 clamp(18px, 1.5vw, 21px)/1.55 var(--font-display); letter-spacing: -0.012em; }
-  /* Tablets and phones: one row per group, tools as chips */
-  @media (max-width: 900px) {
-    .toolkit-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .toolkit-grid > div { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 20px; border-top: 1px solid var(--color-rule); }
-    .toolkit-grid > div:last-child { padding-bottom: 0; }
-    .toolkit-grid dt { flex: 0 0 100%; margin-bottom: 4px; font-size: 16px; }
-    .toolkit-grid dd { padding: 10px 15px; border-radius: 999px; background: var(--color-paper-2); font: 500 15.5px/1.2 var(--font-display); }
-  }
+  /* Toolkit (Home and Experience) and FAQ */
+  .toolkit { overflow: hidden; margin-inline: clamp(8px, 1.4vw, 20px); padding-top: clamp(48px, 6vw, 84px); border-radius: clamp(24px, 3vw, 44px); text-align: center; }
+  .orbit { position: relative; height: min(104vw, 640px); overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+  .orbit:active { cursor: grabbing; }
+  .orbit:focus-visible { outline-offset: -6px; }
+  .orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .orbit path { fill: none; stroke: #fff; }
+  .orbit circle { fill: #FF7A45; filter: drop-shadow(0 0 6px #F2541B) drop-shadow(0 0 14px #F2541B); }
+  .orbit-back { z-index: 5; }
+  .orbit-back path { stroke-opacity: 0.16; stroke-dasharray: 2 6; }
+  .orbit-front { z-index: 29; }
+  .orbit-front path { stroke-opacity: 0.38; }
+  .orbit-glow { position: absolute; left: 50%; bottom: -10%; height: 108%; aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(closest-side, rgb(242 84 27 / 0.42), transparent); }
+  .orbit-figure { position: absolute; z-index: 10; transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+  .orbit-figure img { width: 100%; height: 100%; object-fit: contain; }
+  .orbit-pill { position: absolute; top: 0; left: 0; padding: 7px 11px; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 999px; background: #1B1B1B; font: 500 12.5px/1.2 var(--font-display); white-space: nowrap; will-change: transform, opacity; }
+  @media (min-width: 768px) { .orbit { height: clamp(560px, min(86svh, 84vw), 860px); } .orbit-pill { padding: 10px 18px; font-size: 16px; } }
 
 
   .faq-intro { position: sticky; top: 110px; }
