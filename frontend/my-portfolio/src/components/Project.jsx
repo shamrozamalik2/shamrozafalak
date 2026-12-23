@@ -9,12 +9,12 @@ function Shots({ p, eager = false }) {
   ));
 }
 
-function MainCard({ p, Heading, eager }) {
+function MainCard({ p }) {
   return (
     <Reveal as="article" id={p.id} className="pmain tone-dark">
       <div className="pmain-copy">
         <p className="label">{p.kind}</p>
-        <Heading className="pmain-title">{p.title}</Heading>
+        <h2 className="pmain-title">{p.title}</h2>
         <p className="pmain-text">{p.short}</p>
         <p className="label">{p.stack.join(", ")}</p>
         <a className="pill-go" href={p.link.href}>
@@ -25,7 +25,7 @@ function MainCard({ p, Heading, eager }) {
         </a>
       </div>
       <div className="pmain-visual">
-        <Shots p={p} eager={eager} />
+        <Shots p={p} eager />
       </div>
     </Reveal>
   );
@@ -100,15 +100,26 @@ function SmallCard({ p, Heading, detailed, delay }) {
   );
 }
 
-// ProBusinessCloud as the one large card, every other project as a small one. Home links each small
-// card to its place on the Projects page; there (`detailed`) the cards open to show the rest.
-export default function ProjectCards({ detailed = false }) {
-  const Heading = detailed ? "h2" : "h3";
+// The small cards on their own, for Home, where ProBusinessCloud has its own showcase above them.
+// Each links to its place on the Projects page. On phones they sit in one swipeable row.
+export function SmallProjects() {
+  return (
+    <div className="pcards pcards--rail">
+      {SMALL_PROJECTS.map((p, i) => (
+        <SmallCard key={p.id} p={p} Heading="h3" delay={(i % 3) * 0.06} />
+      ))}
+    </div>
+  );
+}
+
+// Projects page: ProBusinessCloud as the one large card, every other project as a small card that
+// opens to show the rest.
+export default function ProjectCards() {
   return (
     <div className="pcards">
-      <MainCard p={MAIN_PROJECT} Heading={Heading} eager={detailed} />
+      <MainCard p={MAIN_PROJECT} />
       {SMALL_PROJECTS.map((p, i) => (
-        <SmallCard key={p.id} p={p} Heading={Heading} detailed={detailed} delay={(i % 3) * 0.06} />
+        <SmallCard key={p.id} p={p} Heading="h2" detailed delay={(i % 3) * 0.06} />
       ))}
     </div>
   );

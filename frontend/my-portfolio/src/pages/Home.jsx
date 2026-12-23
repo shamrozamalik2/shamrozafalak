@@ -1,79 +1,43 @@
 import { ArrowUpRight, Globe, Layers, Store, Workflow } from "lucide-react";
+import Hero from "../components/Hero";
+import Statement from "../components/Statement";
+import PbcShowcase from "../components/PbcShowcase";
 import portrait from "../assets/portrait-cutout.webp";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import AboutSummary from "../components/AboutSummary";
 import Reviews from "../components/Reviews";
 import ContactForm from "../components/ContactForm";
-import ProjectCards from "../components/Project";
+import { SmallProjects } from "../components/Project";
 import ProcessSteps from "../components/ProcessSteps";
 import Faq from "../components/Faq";
-import { Magnetic } from "../components/ui/magnetic";
 import StaggerText from "../components/ui/stagger-text";
 import { CONTACT_INFO, TAGS } from "../data/content";
-import { EDUCATION, INTRO, JOBS, SERVICES, SKILLS, VENTURE, pageHref } from "../data/site";
+import { EDUCATION, JOBS, SERVICES, SKILLS, VENTURE, pageHref } from "../data/site";
 
 const SERVICE_ICONS = { mern: Layers, saas: Store, ghl: Workflow, websites: Globe };
 const contact = (label) => CONTACT_INFO.find((c) => c.label === label);
 
-// Home follows the Charlotte reference, with process, toolkit, experience and FAQ added. Its blog
-// section is left out: there are no posts to show, and none are invented.
+// Home follows the Charlotte reference, with a scrolling ProBusinessCloud showcase, process, toolkit,
+// experience and FAQ added. Its blog section is left out: there are no posts to show.
 export default function Home() {
   return (
     <Layout current="home">
-      {/* Hero */}
-      <section id="top" aria-labelledby="hero-h">
-        <div className="hero-card tone-dark">
-          <div className="wrap hero-inner">
-            <div className="hero-visual" aria-hidden="true">
-              <div className="hero-sun" />
-              <img className="hero-photo" src={portrait} alt="" width="543" height="542" fetchPriority="high" />
-            </div>
+      <Hero />
 
-            <div className="hero-left">
-              <h1 id="hero-h">
-                <span className="hero-hey">Hey, I'm Shamroza Falak</span>
-                <span className="hero-role">
-                  <StaggerText>Full-stack</StaggerText>
-                  <br />
-                  <StaggerText delay={0.12}>developer</StaggerText>
-                </span>
-              </h1>
-            </div>
-
-            <div className="hero-right">
-              <Reveal as="p" className="hero-intro">
-                {INTRO.text}
-              </Reveal>
-              <Magnetic style={{ display: "block" }} strength={0.15}>
-                <a className="pill-go" href="#home-contact">
-                  Start a project with me
-                  <span className="go" aria-hidden="true">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </a>
-              </Magnetic>
-            </div>
-
-            <ul className="hero-disc" aria-label="Disciplines">
-              {INTRO.disciplines.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </div>
+      {/* Tools marquee */}
+      <div className="stack-band" aria-label="Tools I build with">
+        <div className="stack-track" aria-hidden="true">
+          {[...TAGS, ...TAGS].map((t, i) => (
+            <span key={i} className="stack-item">
+              {t}
+            </span>
+          ))}
         </div>
+        <p className="sr-only">Tools: {TAGS.join(", ")}</p>
+      </div>
 
-        <div className="stack-band" aria-label="Tools I build with">
-          <div className="stack-track" aria-hidden="true">
-            {[...TAGS, ...TAGS].map((t, i) => (
-              <span key={i} className="stack-item">
-                {t}
-              </span>
-            ))}
-          </div>
-          <p className="sr-only">Tools: {TAGS.join(", ")}</p>
-        </div>
-      </section>
+      <Statement />
 
       {/* About */}
       <AboutSummary />
@@ -102,8 +66,11 @@ export default function Home() {
               return (
                 <Reveal as="li" key={s.id} className={i === 0 ? "svc2-card is-accent" : "svc2-card"} delay={i * 0.06}>
                   <a href={`${pageHref("services")}#${s.id}`}>
-                    <span className="svc2-icon" aria-hidden="true">
-                      <Icon size={18} />
+                    <span className="svc2-top" aria-hidden="true">
+                      <span className="svc2-icon">
+                        <Icon size={20} />
+                      </span>
+                      <ArrowUpRight className="svc2-arrow" size={22} />
                     </span>
                     <span className="svc2-name">{s.title}</span>
                     <span className="svc2-text">{s.short}</span>
@@ -116,7 +83,7 @@ export default function Home() {
       </section>
 
       {/* Selected work */}
-      <section className="section home-work" aria-labelledby="home-work-h">
+      <section className="section" aria-labelledby="home-work-h">
         <div className="wrap">
           <div className="work-head">
             <h2 id="home-work-h" className="h2">
@@ -126,7 +93,8 @@ export default function Home() {
               All projects
             </a>
           </div>
-          <ProjectCards />
+          <PbcShowcase />
+          <SmallProjects />
         </div>
       </section>
 

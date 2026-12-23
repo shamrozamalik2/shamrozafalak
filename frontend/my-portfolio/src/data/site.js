@@ -34,6 +34,14 @@ export const INTRO = {
   disciplines: ["MERN stack", "SaaS", "POS & CRM", "GoHighLevel", "Business websites"],
 };
 
+// The sentence that lights up as you scroll on Home. `icon` names are mapped in Statement.jsx.
+export const STATEMENT = [
+  { text: "My work sits where business operations meet software:" },
+  { icon: "counter", text: "a counter that needs a faster checkout," },
+  { icon: "crm", text: "a CRM that needs a missing integration," },
+  { icon: "team", text: "a team that needs one system instead of five spreadsheets." },
+];
+
 // ---------------------------------------------------------------- Projects
 // ProBusinessCloud is the main project; everything else is a small card. `shots` are the screenshots in
 // a card's picture; each card's composition is in index.css under "Project cards". `status: "soon"`
