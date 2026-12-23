@@ -7,7 +7,16 @@ import LineHoverLink from "./ui/line-hover-link";
 // shown; its link gets aria-current="page".
 export default function NavPill({ current }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const links = PAGES.filter((p) => p.id !== "home" && p.id !== "contact");
+
+  // Past the top of the page the bar lifts off into a floating pill.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close the phone menu with Escape.
   useEffect(() => {
@@ -18,7 +27,7 @@ export default function NavPill({ current }) {
   }, [open]);
 
   return (
-    <header className="bar tone-dark">
+    <header className={`bar tone-dark${scrolled && !open ? " is-floating" : ""}`}>
       <div className="wrap bar-in">
         <a href="/" className="mark" aria-current={current === "home" ? "page" : undefined} aria-label="Shamroza Falak, home">
           Shamroza

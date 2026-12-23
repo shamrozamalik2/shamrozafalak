@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import MotionLayer from "./MotionLayer";
 import NavPill from "./NavPill";
 import Footer from "./Footer";
+import WhatsAppButton from "./WhatsAppButton";
 
 // Shell shared by every page: smooth scrolling, header (with the current page marked), footer.
 export default function Layout({ current, children }) {
@@ -21,6 +22,7 @@ export default function Layout({ current, children }) {
       <NavPill current={current} />
       <main id="main">{children}</main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

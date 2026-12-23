@@ -1,10 +1,8 @@
 import Layout from "../components/Layout";
 import PageHead from "../components/PageHead";
-import Reveal from "../components/Reveal";
+import ProcessSteps from "../components/ProcessSteps";
 import AboutSummary from "../components/AboutSummary";
-import { ABOUT, EDUCATION, PROCESS, VENTURE, pageHref } from "../data/site";
-
-const pad = (n) => String(n).padStart(2, "0");
+import { ABOUT, EDUCATION, VENTURE, pageHref } from "../data/site";
 
 export default function About() {
   return (
@@ -36,25 +34,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="approach-h">
-        <div className="wrap approach-grid">
-          <div className="approach-copy">
-            <h2 id="approach-h" className="h2">
-              How I work.
-            </h2>
-            <p className="lede">{ABOUT.approach}</p>
-          </div>
-          <ol className="steps steps--stack">
-            {PROCESS.map((s, i) => (
-              <Reveal as="li" key={s.title} className="step" delay={i * 0.06}>
-                <p className="label">Step {pad(i + 1)}</p>
-                <h3 className="step-title">{s.title}</h3>
-                <p>{s.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ProcessSteps title="How I work" lede={ABOUT.approach} />
 
       <section className="section next-band" aria-label="Next">
         <div className="wrap next-row">

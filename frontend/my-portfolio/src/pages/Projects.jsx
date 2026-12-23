@@ -14,7 +14,7 @@ export default function Projects() {
 
       <section className="section section--flush" aria-label="Projects">
         <div className="wrap">
-          <ProjectCards detailed />
+          <ProjectCards />
           {SOON_PROJECTS.map((p) => (
             <p key={p.id} id={p.id} className="psoon">
               <b>{p.title}</b> {p.kind}. Case study in preparation.

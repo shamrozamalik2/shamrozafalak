@@ -27,6 +27,9 @@ import reports from "../assets/pbc/reports.webp";
 import mobileDashboard from "../assets/pbc/mobile-dashboard.webp";
 import mobilePos from "../assets/pbc/mobile-pos.webp";
 import mobileSales from "../assets/pbc/mobile-sales.webp";
+import mobileProducts from "../assets/pbc/mobile-products.webp";
+import mobileCustomers from "../assets/pbc/mobile-customers.webp";
+import mobileReports from "../assets/pbc/mobile-reports.webp";
 
 // Everything on the ProBusinessCloud page comes from this file. Copy describes only what the
 // product brief states or what is visible in the screenshots below. The screenshots are the current
@@ -85,12 +88,15 @@ export const PBC_PROBLEMS = [
   },
 ];
 
-// Product showcase: each item is one real screenshot.
+// Product showcase: each item is one real screenshot. Items with a `phone` screenshot too are the
+// ones in the scrolling showcase on Home.
 export const PBC_SHOWCASE = [
   {
     id: "dashboard",
     title: "Business dashboard",
     image: dashboard,
+    phone: mobileDashboard,
+    tab: "Overview",
     caption: "Overview, Month view · demo data",
     text: "The whole business at a glance: today's goal and revenue, orders, profit, receivables and low stock, for one shop or all of them.",
     points: ["Sales charted against the previous period", "New sale, collect dues and add product, one tap away", "Today, week, month, year or a custom range"],
@@ -99,6 +105,8 @@ export const PBC_SHOWCASE = [
     id: "pos",
     title: "POS & billing",
     image: pos,
+    phone: mobilePos,
+    tab: "POS",
     caption: "Point of sale · demo data",
     text: "A full-screen till built for the counter, with the current sale always on the right and the next action on a key.",
     points: ["Scan a barcode or search with F2", "Category filters, sizes and recently sold items", "Hold a sale, discount by amount or percent, charge with F9", "Low-stock and out-of-stock marked on the product"],
@@ -115,6 +123,8 @@ export const PBC_SHOWCASE = [
     id: "inventory",
     title: "Inventory management",
     image: products,
+    phone: mobileProducts,
+    tab: "Stock",
     caption: "Products · demo data",
     text: "Every product with its price, cost, margin and stock, plus the totals that matter: stock value, what's low and what's out.",
     points: ["Search by name, SKU or barcode", "Size and colour variants", "Filter by category, brand and stock level", "List or grid view, with export"],
@@ -139,6 +149,8 @@ export const PBC_SHOWCASE = [
     id: "contacts",
     title: "Customers & credit",
     image: customers,
+    phone: mobileCustomers,
+    tab: "Customers",
     caption: "Customers · demo data",
     text: "Customer records with their group, balance, credit limit and loyalty points, so it's clear who owes what.",
     points: ["Total receivable, and who is over their limit", "Retail, wholesale and VIP groups", "CSV export"],
@@ -155,6 +167,8 @@ export const PBC_SHOWCASE = [
     id: "reports",
     title: "Reports & analytics",
     image: reports,
+    phone: mobileReports,
+    tab: "Reports",
     caption: "Reports, Month view · demo data",
     text: "Revenue, gross profit, orders and outstanding amounts, compared with the previous period.",
     points: ["Sales, inventory, purchases, P&L, staff and FBR/GST tabs", "Revenue by payment method", "Print or export to CSV"],
