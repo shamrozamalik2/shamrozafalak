@@ -1,8 +1,10 @@
-import ghlAppLogs from "../assets/work/ghl-app-execution-logs.webp";
-import ghlWorkflow from "../assets/work/ghl-workflow-builder.webp";
-import ghlWidget from "../assets/work/ghl-widget-store-locator.webp";
+import ghlLogs from "../assets/work/ghl-logs-table.webp";
+import ghlSteps from "../assets/work/ghl-workflow-steps.webp";
+import storeLive from "../assets/work/store-locator-live.webp";
+import storeEditor from "../assets/work/store-locator-editor.webp";
 import ghlThemes from "../assets/work/ghl-theme-builder.webp";
-import { PBC, PBC_PROBLEMS } from "./probusiness";
+import pbcReports from "../assets/pbc/reports.webp";
+import { PBC } from "./probusiness";
 import { EXPERIENCE_ROLES, PROJECTS, TAGS } from "./content";
 
 // Copy for the multi-page site. Rule for everything in this file: it states only what Shamroza's own
@@ -26,26 +28,26 @@ export const INTRO = {
   // Rendered as: before <em>em</em> after
   headline: { before: "Software for the way a business ", em: "actually", after: " runs." },
   text:
-    "I'm Shamroza Falak, a MERN stack developer and the founder of ProBusinessCloud. I build SaaS products, POS and CRM systems, and the GoHighLevel apps and automations that connect them.",
+    "I'm a MERN stack developer and the founder of ProBusinessCloud. I build SaaS products, POS and CRM systems, and the GoHighLevel apps and automations that connect them.",
   summary:
     "My work sits where business operations meet software: a counter that needs a faster checkout, a CRM that needs a missing integration, a team that needs one system instead of five spreadsheets. I take those from first conversation to deployed product.",
   disciplines: ["MERN stack", "SaaS", "POS & CRM", "GoHighLevel", "Business websites"],
 };
 
 // ---------------------------------------------------------------- Projects
-// `layout` picks the composition on the Projects page. `status: "soon"` renders a clearly marked
-// placeholder with no screenshots or claims. To complete SAS Garments: add images, overview,
-// challenges and features, and remove `status`.
+// `scene` lists the screenshots composed in the project's picture (see ProjectScene.jsx; each `slot`
+// has its position in index.css under "Project scenes"). `status: "soon"` shows a single line at the
+// foot of the Projects page. To complete SAS Garments: add short, overview, features and a scene, and
+// remove `status`.
 export const PROJECT_DETAILS = [
   {
     id: "probusinesscloud",
-    layout: "feature",
+    short: "A POS and business management platform: checkout, stock, purchasing, staff and reports in one login, on the web and on a phone.",
     title: "ProBusinessCloud",
     kind: "SaaS · POS & business management",
     role: "Founder & full-stack developer",
     stack: PBC.tech,
     overview: PBC.description,
-    challenges: PBC_PROBLEMS.map((p) => `${p.area}: ${p.problem}`),
     features: [
       "Keyboard-first POS: barcode scan or F2 search, held carts, discounts and notes, F9 to charge",
       "Live dashboard with revenue, profit, orders and low-stock alerts",
@@ -56,11 +58,14 @@ export const PROJECT_DETAILS = [
       "Manufacturing, HR & payroll, ledger, roles and an audit trail",
       "A Flutter mobile app on the same REST API",
     ],
-    images: [
-      { src: PBC.images.dashboardMonth, alt: "ProBusinessCloud dashboard with today's revenue, profit, orders and low-stock items", label: "Dashboard" },
-      { src: PBC.images.mobileHome, alt: "ProBusinessCloud Flutter app home screen", phone: true },
+    scene: [
+      { slot: "web", src: PBC.images.dashboardMonth, w: 1600, h: 900, alt: "ProBusinessCloud dashboard with today's revenue, profit, orders and low-stock items" },
+      { slot: "phone", src: PBC.images.mobileHome, w: 591, h: 1280, front: true, alt: "ProBusinessCloud Flutter app home screen" },
     ],
-    caption: "Dashboard and mobile app · demo data",
+    more: [
+      { src: PBC.images.posTerminal, w: 1600, h: 899, alt: "ProBusinessCloud POS terminal with products, category filters and the cart", caption: "The POS terminal, with the cart always on the right" },
+      { src: pbcReports, w: 1600, h: 816, alt: "ProBusinessCloud reports with revenue, profit and a daily sales chart", caption: "Reports for any date range. All screens show demo data" },
+    ],
     link: { label: "Read the full case study", href: PBC.path },
   },
   {
@@ -72,7 +77,7 @@ export const PROJECT_DETAILS = [
   },
   {
     id: "ghl-apps",
-    layout: "pair",
+    short: "Custom workflow actions that let GoHighLevel users run Stripe, Trello and other services from their own automations.",
     title: "GoHighLevel marketplace apps",
     kind: "CRM applications · Integrations",
     role: "Developer",
@@ -90,14 +95,14 @@ export const PROJECT_DETAILS = [
       "Custom workflow actions, such as Create Subscription and Retrieve Customer By Email for Stripe",
       "Execution history visible inside GoHighLevel, with Winston logging on the server",
     ],
-    images: [
-      { src: ghlAppLogs, alt: "GoHighLevel execution logs showing custom Stripe actions", label: "Execution logs" },
-      { src: ghlWorkflow, alt: "GoHighLevel workflow built from custom Trello actions: create board, create label, create card", label: "Workflow" },
+    scene: [
+      { slot: "logs", src: ghlLogs, w: 1440, h: 582, alt: "GoHighLevel execution logs showing custom Stripe actions that ran" },
+      { slot: "steps", src: ghlSteps, w: 320, h: 642, front: true, alt: "Workflow built from custom Trello actions: create board, create label, create card" },
     ],
   },
   {
     id: "ghl-widgets",
-    layout: "wide",
+    short: "A map and location finder for any GoHighLevel site, edited live and embedded with one script tag.",
     title: "Store Locator widget",
     kind: "CRM applications · Custom widget",
     role: "Developer",
@@ -111,11 +116,14 @@ export const PROJECT_DETAILS = [
       "Editable content, colours and layout",
       "One script tag to embed",
     ],
-    images: [{ src: ghlWidget, alt: "Store Locator widget: editor panel beside a live location card and map", label: "Store Locator" }],
+    scene: [
+      { slot: "map", src: storeLive, w: 1145, h: 800, alt: "Store Locator widget: a location card beside a live street map" },
+      { slot: "editor", src: storeEditor, w: 480, h: 566, front: true, alt: "Widget editor choosing which details each location card shows" },
+    ],
   },
   {
     id: "ghl-themes",
-    layout: "offset",
+    short: "Restyles the GoHighLevel header, sidebar and buttons, and switches themes in one click.",
     title: "GoHighLevel theme builder",
     kind: "CRM applications · Themes",
     role: "Developer",
@@ -123,11 +131,10 @@ export const PROJECT_DETAILS = [
     overview: "Custom themes for GoHighLevel, applied with one click and tuned for the header, sidebar and buttons.",
     challenges: ["Restyling an interface the theme doesn't own, through injected scripts and CSS"],
     features: ["One-click theme switching", "Static or gradient colours for header, sidebar and buttons", "Themes including Golden Hour, Purple Dreams and Sunset Orange"],
-    images: [{ src: ghlThemes, alt: "Theme picker with Default, Golden Hour Gradient, Purple Dreams and Sunset Orange themes", label: "Themes" }],
+    scene: [{ slot: "themes", src: ghlThemes, w: 1200, h: 405, alt: "Theme picker with Default, Golden Hour Gradient, Purple Dreams and Sunset Orange themes" }],
   },
   {
     id: "business-websites",
-    layout: "text",
     title: "Business websites",
     kind: "Websites · Shopify & WordPress",
     role: "Developer",
@@ -145,8 +152,8 @@ export const PROJECT_DETAILS = [
   },
 ];
 
-// Home shows three of these.
-export const HOME_WORK = ["probusinesscloud", "ghl-apps", "ghl-widgets"].map((id) => PROJECT_DETAILS.find((p) => p.id === id));
+// The four on the home page: one wide, two side by side, one wide.
+export const HOME_WORK = ["probusinesscloud", "ghl-apps", "ghl-widgets", "ghl-themes"].map((id) => PROJECT_DETAILS.find((p) => p.id === id));
 
 // ---------------------------------------------------------------- Services
 export const SERVICES = [

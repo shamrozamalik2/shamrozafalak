@@ -270,7 +270,7 @@ export const PROJECTS = [
     title: "Custom Website Development",
     image: websiteImg,
     imageFit: "contain", // device mockup on a transparent background: show all three screens
-    desc: "Full-stack custom websites built from scratch on the MERN stack — responsive UI, RESTful APIs, and database design — deployed on cloud platforms with CI/CD pipelines.",
+    desc: "Full-stack custom websites built from scratch on the MERN stack, with responsive UI, RESTful APIs and database design, deployed on cloud platforms with CI/CD pipelines.",
     stack: ["React", "Node.js", "MongoDB", "Vercel", "Render"],
   },
   {

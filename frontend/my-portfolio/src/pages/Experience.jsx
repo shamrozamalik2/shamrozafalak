@@ -8,8 +8,6 @@ export default function Experience() {
   return (
     <Layout current="experience">
       <PageHead
-        index="05"
-        name="Experience"
         title={{ before: "Where the work ", em: "happened." }}
         lede="Client work at a software house, the product I run today, where it started, and the tools I use."
       />
@@ -27,7 +25,7 @@ export default function Experience() {
                 <p className="xp-role">{VENTURE.title}</p>
                 <p className="muted">{VENTURE.note}</p>
                 <a className="text-link justify-self-start" href={VENTURE.href}>
-                  Read the case study →
+                  Read the case study
                 </a>
               </div>
             </Reveal>
@@ -68,11 +66,8 @@ export default function Experience() {
       <section className="section" aria-labelledby="skills-h">
         <div className="wrap skills-grid">
           <div>
-            <p className="eyebrow">
-              <span className="n">02</span> Technical skills
-            </p>
             <h2 id="skills-h" className="h2">
-              The <em>toolkit.</em>
+              The toolkit.
             </h2>
           </div>
           <dl className="skills">
@@ -90,11 +85,11 @@ export default function Experience() {
         <div className="wrap next-row">
           <a href={pageHref("projects")} className="next-link">
             <span className="label">See it in practice</span>
-            <span className="next-title">Projects →</span>
+            <span className="next-title">Projects</span>
           </a>
           <a href={pageHref("contact")} className="next-link">
             <span className="label">Or</span>
-            <span className="next-title">Start a project →</span>
+            <span className="next-title">Start a project</span>
           </a>
         </div>
       </section>

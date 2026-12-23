@@ -60,13 +60,14 @@ export default function Reviews() {
   // once there are enough reviews to fill the screen. Below that, show each review once, standing still.
   const scrolling = reviews.length >= MIN_FOR_CAROUSEL;
 
+  // Nothing useful to show until the API answers, so the section waits for it (and stays out of the
+  // page when the API is down or not hosted).
+  if (status !== "ready") return null;
+
   return (
     <section id="reviews" className="section" aria-labelledby="reviews-h">
       <div className="wrap">
         <Reveal className="sec-head">
-          <p className="eyebrow">
-            <span className="n">04</span> Testimonials
-          </p>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="reviews-h" className="h2">
               Words from clients
@@ -80,11 +81,6 @@ export default function Reviews() {
         {status === "ready" && reviews.length === 0 && (
           <p className="text-ink-2 border-t border-rule pt-6">
             No reviews yet. Worked with me? Be the first to share how the project went.
-          </p>
-        )}
-        {status === "error" && (
-          <p className="text-ink-2 border-t border-rule pt-6">
-            Reviews couldn't load right now. Refresh the page to try again.
           </p>
         )}
       </div>

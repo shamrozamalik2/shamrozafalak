@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
-import { BrowserFrame, PhoneFrame } from "../components/DeviceFrames";
+import { Screenshot, PhoneFrame } from "../components/DeviceFrames";
 import {
   PBC,
   PBC_ARCHITECTURE,
@@ -13,13 +13,11 @@ import {
   PBC_SHOWCASE,
 } from "../data/probusiness";
 
-const pad = (n) => String(n).padStart(2, "0");
 const moduleCount = PBC_MODULES.reduce((n, g) => n + g.items.length, 0);
 
-function SectionHead({ eyebrow, title, id, children }) {
+function SectionHead({ title, id, children }) {
   return (
     <Reveal className="sec-head">
-      <p className="eyebrow">{eyebrow}</p>
       <h2 id={id} className="h2 max-w-[22ch]">
         {title}
       </h2>
@@ -34,9 +32,9 @@ function Hero() {
       <div className="wrap">
         <Reveal className="cs-hero-copy">
           <a href="/projects/" className="cs-back label">
-            <ArrowLeft size={14} aria-hidden="true" /> Portfolio
+            <ArrowLeft size={14} aria-hidden="true" /> Projects
           </a>
-          <p className="eyebrow">Case study · {PBC.category}</p>
+          <p className="label">{PBC.category}</p>
           {/* <wbr> lets the name break between "ProBusiness" and "Cloud" on phones instead of shrinking. */}
           <h1 id="cs-title" className="cs-title">
             ProBusiness<wbr />
@@ -67,10 +65,10 @@ function Hero() {
 
               <div className="btns">
                 <a className="btn btn-solid" href="#showcase">
-                  Explore project <ArrowDown size={14} aria-hidden="true" />
+                  See the screens
                 </a>
                 <a className="btn" href="/projects/">
-                  <ArrowLeft size={14} aria-hidden="true" /> Back to portfolio
+                  All projects
                 </a>
               </div>
             </div>
@@ -78,10 +76,9 @@ function Hero() {
         </Reveal>
 
         <Reveal className="cs-hero-visual" delay={0.15}>
-          <BrowserFrame
+          <Screenshot
             src={PBC.images.dashboardMonth}
             alt="ProBusinessCloud dashboard showing today's revenue, profit, orders, low-stock items and a monthly sales chart"
-            label="Dashboard"
             eager
           />
           <PhoneFrame
@@ -100,7 +97,7 @@ function Overview() {
   return (
     <section className="section" aria-labelledby="cs-overview">
       <div className="wrap cs-split">
-        <SectionHead eyebrow="Overview" id="cs-overview" title="Built for the shop counter and the back office." />
+        <SectionHead id="cs-overview" title="Built for the shop counter and the back office." />
         <Reveal className="cs-overview-body">
           <p className="cs-body">{PBC.description}</p>
           <p className="cs-body">
@@ -134,7 +131,7 @@ function ProblemSolution() {
   return (
     <section className="section" aria-labelledby="cs-problems">
       <div className="wrap">
-        <SectionHead eyebrow="Problem & solution" id="cs-problems" title="Five daily headaches, one system." />
+        <SectionHead id="cs-problems" title="Five daily headaches, one system." />
         <div className="cs-ps">
           <div className="cs-ps-head label" aria-hidden="true">
             <span>Area</span>
@@ -164,17 +161,14 @@ function Showcase() {
   return (
     <section id="showcase" className="section" aria-labelledby="cs-showcase">
       <div className="wrap">
-        <SectionHead eyebrow="Product showcase" id="cs-showcase" title="Inside the product.">
+        <SectionHead id="cs-showcase" title="Inside the product.">
           Real screenshots from the product, with demo data. Customers' names and phone numbers are blurred.
         </SectionHead>
 
         <div className="cs-shows">
-          {PBC_SHOWCASE.map((s, i) => (
+          {PBC_SHOWCASE.map((s) => (
             <article key={s.id} className="cs-show" aria-labelledby={`show-${s.id}`}>
               <Reveal className="cs-show-copy">
-                <p className="label">
-                  <b>{pad(i + 1)}</b> / {pad(PBC_SHOWCASE.length + 1)}
-                </p>
                 <h3 id={`show-${s.id}`} className="cs-h3">
                   {s.title}
                 </h3>
@@ -186,11 +180,10 @@ function Showcase() {
                 </ul>
               </Reveal>
               <Reveal className="cs-show-visual" delay={0.1}>
-                <BrowserFrame
+                <Screenshot
                   src={s.image}
-                  alt={s.image ? `ProBusinessCloud ${s.title.toLowerCase()} screen` : undefined}
-                  label={s.title}
-                  caption={s.image ? s.caption : "Placeholder · real screenshot to be added"}
+                  alt={`ProBusinessCloud ${s.title.toLowerCase()} screen`}
+                  caption={s.caption}
                 />
               </Reveal>
             </article>
@@ -213,10 +206,7 @@ function Mobile() {
           />
         </Reveal>
         <div className="cs-mobile-copy">
-          <p className="label">
-            <b>{pad(PBC_SHOWCASE.length + 1)}</b> / {pad(PBC_SHOWCASE.length + 1)}
-          </p>
-          <SectionHead eyebrow="Mobile application" id="cs-mobile" title="The business, in your pocket.">
+          <SectionHead id="cs-mobile" title="The business, in your pocket.">
             A Flutter app on the same API as the web app, so owners can check the day and sell from a phone.
           </SectionHead>
           <Reveal as="div">
@@ -236,7 +226,7 @@ function Features() {
   return (
     <section className="section" aria-labelledby="cs-features">
       <div className="wrap">
-        <SectionHead eyebrow="Key features" id="cs-features" title="What it does, at a glance." />
+        <SectionHead id="cs-features" title="What it does, at a glance." />
         <ul className="cs-features">
           {PBC_FEATURES.map((f, i) => {
             const Icon = f.icon;
@@ -258,7 +248,7 @@ function Architecture() {
   return (
     <section className="section" aria-labelledby="cs-arch">
       <div className="wrap cs-split">
-        <SectionHead eyebrow="Technical architecture" id="cs-arch" title="One API, two apps.">
+        <SectionHead id="cs-arch" title="One API, two apps.">
           The React web app and the Flutter mobile app talk to the same Node.js and Express REST API, which reads and
           writes MongoDB. I built every layer.
         </SectionHead>
@@ -287,7 +277,7 @@ function Contribution() {
   return (
     <section className="section" aria-labelledby="cs-contrib">
       <div className="wrap">
-        <SectionHead eyebrow="My contribution" id="cs-contrib" title={`${PBC.role}.`} />
+        <SectionHead id="cs-contrib" title={`${PBC.role}.`} />
         <ul className="cs-contrib">
           {PBC_CONTRIBUTION.map((c, i) => {
             const Icon = c.icon;
@@ -311,14 +301,13 @@ function FinalCta() {
   return (
     <section className="section cs-cta" aria-labelledby="cs-cta">
       <Reveal className="wrap cs-cta-in">
-        <p className="eyebrow">Next project</p>
         <h2 id="cs-cta" className="cs-cta-title">
           Have a business software idea?
         </h2>
         <p className="lede">Let's turn your business idea into a powerful digital solution.</p>
         <div className="btns">
           <a className="btn btn-solid" href="/contact/">
-            Let's work together <ArrowRight size={14} aria-hidden="true" />
+            Let's work together
           </a>
           <a className="btn" href="/projects/">
             More work
