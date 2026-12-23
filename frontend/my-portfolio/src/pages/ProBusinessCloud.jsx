@@ -77,14 +77,14 @@ function Hero() {
 
         <Reveal className="cs-hero-visual" delay={0.15}>
           <Screenshot
-            src={PBC.images.dashboardMonth}
-            alt="ProBusinessCloud dashboard showing today's revenue, profit, orders, low-stock items and a monthly sales chart"
+            src={PBC.images.dashboard}
+            alt="ProBusinessCloud dashboard showing today's goal, a sales chart, orders, profit, receivables and low stock"
             eager
           />
           <PhoneFrame
             className="cs-hero-phone"
-            src={PBC.images.mobileHome}
-            alt="ProBusinessCloud mobile app home screen with today's revenue, orders, profit and low stock"
+            src={PBC.images.mobileDashboard}
+            alt="ProBusinessCloud on a phone, with today's goal and revenue"
           />
           <p className="frame-cap">Real screenshots · demo data</p>
         </Reveal>
@@ -102,11 +102,11 @@ function Overview() {
           <p className="cs-body">{PBC.description}</p>
           <p className="cs-body">
             Instead of stitching together separate tools for billing, stock, purchasing and payroll, a business runs
-            everything from one login, on the web at the counter or from a phone on the move.
+            everything from one login: at the counter, in the back office or from a phone.
           </p>
           <div className="cs-modules">
             <p className="label">
-              {moduleCount} modules, grouped as in the app
+              {moduleCount} modules
             </p>
             <div className="cs-module-grid">
               {PBC_MODULES.map((g) => (
@@ -162,7 +162,7 @@ function Showcase() {
     <section id="showcase" className="section" aria-labelledby="cs-showcase">
       <div className="wrap">
         <SectionHead id="cs-showcase" title="Inside the product.">
-          Real screenshots from the product, with demo data. Customers' names and phone numbers are blurred.
+          Real screenshots from the current version, with demo data.
         </SectionHead>
 
         <div className="cs-shows">
@@ -200,9 +200,9 @@ function Mobile() {
       <div className="wrap cs-mobile">
         <Reveal className="cs-mobile-visual">
           <PhoneFrame
-            src={PBC.images.mobileHome}
-            alt="ProBusinessCloud Flutter app home screen: today's revenue marked Live, orders, profit, low stock and a 7-day sales analysis"
-            caption="Flutter app, home screen · demo data"
+            src={PBC.images.mobileDashboard}
+            alt="ProBusinessCloud on a phone: today's goal, revenue, orders and quick actions"
+            caption="Overview on a phone · demo data"
           />
         </Reveal>
         <div className="cs-mobile-copy">
@@ -248,11 +248,11 @@ function Architecture() {
   return (
     <section className="section" aria-labelledby="cs-arch">
       <div className="wrap cs-split">
-        <SectionHead id="cs-arch" title="One API, two apps.">
-          The React web app and the Flutter mobile app talk to the same Node.js and Express REST API, which reads and
-          writes MongoDB. I built every layer.
+        <SectionHead id="cs-arch" title="One API, every device.">
+          The web, Windows and mobile apps talk to the same Node.js and Express REST API, which reads and writes
+          MongoDB.
         </SectionHead>
-        <Reveal className="cs-arch" aria-label="Architecture: React web app and Flutter mobile app, to a Node.js and Express REST API, to MongoDB">
+        <Reveal className="cs-arch" aria-label="Architecture: React web app, Electron Windows app and Flutter mobile app, to a Node.js and Express REST API, to MongoDB">
           {PBC_ARCHITECTURE.map((tier, i) => (
             <div key={tier.layer} className="cs-tier">
               <p className="label cs-tier-name">{tier.layer}</p>

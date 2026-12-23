@@ -3,9 +3,9 @@ import ghlSteps from "../assets/work/ghl-workflow-steps.webp";
 import storeLive from "../assets/work/store-locator-live.webp";
 import storeEditor from "../assets/work/store-locator-editor.webp";
 import ghlThemes from "../assets/work/ghl-theme-builder.webp";
-import pbcReports from "../assets/pbc/reports.webp";
+import websiteDevices from "../assets/work/custom-website-devices.webp";
 import { PBC } from "./probusiness";
-import { EXPERIENCE_ROLES, PROJECTS, TAGS } from "./content";
+import { EXPERIENCE_ROLES, PROJECTS } from "./content";
 
 // Copy for the multi-page site. Rule for everything in this file: it states only what Shamroza's own
 // material says (her project data, experience, real screenshots). No invented clients, numbers,
@@ -35,14 +35,16 @@ export const INTRO = {
 };
 
 // ---------------------------------------------------------------- Projects
-// `scene` lists the screenshots composed in the project's picture (see ProjectScene.jsx; each `slot`
-// has its position in index.css under "Project scenes"). `status: "soon"` shows a single line at the
-// foot of the Projects page. To complete SAS Garments: add short, overview, features and a scene, and
-// remove `status`.
+// ProBusinessCloud is the main project; everything else is a small card. `shots` are the screenshots in
+// a card's picture; each card's composition is in index.css under "Project cards". `status: "soon"`
+// shows a single line at the foot of the Projects page. To complete SAS Garments: add short, stack,
+// features and shots, and remove `status`.
+const projectText = (title) => PROJECTS.find((p) => p.title === title)?.desc;
+
 export const PROJECT_DETAILS = [
   {
     id: "probusinesscloud",
-    short: "A POS and business management platform: checkout, stock, purchasing, staff and reports in one login, on the web and on a phone.",
+    short: "A POS and business management platform: checkout, stock, purchasing, accounts, staff and reports in one login, on the web, on Windows and on a phone.",
     title: "ProBusinessCloud",
     kind: "SaaS · POS & business management",
     role: "Founder & full-stack developer",
@@ -56,17 +58,13 @@ export const PROJECT_DETAILS = [
       "Customers and suppliers with balances, groups and CSV import/export",
       "Reports for sales, inventory, purchases, P&L, staff and FBR/GST",
       "Manufacturing, HR & payroll, ledger, roles and an audit trail",
-      "A Flutter mobile app on the same REST API",
+      "Web, Windows and Flutter mobile apps on the same REST API",
     ],
-    scene: [
-      { slot: "web", src: PBC.images.dashboardMonth, w: 1600, h: 900, alt: "ProBusinessCloud dashboard with today's revenue, profit, orders and low-stock items" },
-      { slot: "phone", src: PBC.images.mobileHome, w: 591, h: 1280, front: true, alt: "ProBusinessCloud Flutter app home screen" },
+    shots: [
+      { slot: "web", src: PBC.images.dashboard, w: 1600, h: 1000, alt: "ProBusinessCloud overview with today's goal, a sales chart, orders, profit and low stock" },
+      { slot: "phone", src: PBC.images.mobileDashboard, w: 600, h: 1298, alt: "The same overview on a phone" },
     ],
-    more: [
-      { src: PBC.images.posTerminal, w: 1600, h: 899, alt: "ProBusinessCloud POS terminal with products, category filters and the cart", caption: "The POS terminal, with the cart always on the right" },
-      { src: pbcReports, w: 1600, h: 816, alt: "ProBusinessCloud reports with revenue, profit and a daily sales chart", caption: "Reports for any date range. All screens show demo data" },
-    ],
-    link: { label: "Read the full case study", href: PBC.path },
+    link: { label: "Read the case study", href: PBC.path },
   },
   {
     id: "sas-garments",
@@ -95,10 +93,18 @@ export const PROJECT_DETAILS = [
       "Custom workflow actions, such as Create Subscription and Retrieve Customer By Email for Stripe",
       "Execution history visible inside GoHighLevel, with Winston logging on the server",
     ],
-    scene: [
-      { slot: "logs", src: ghlLogs, w: 1440, h: 582, alt: "GoHighLevel execution logs showing custom Stripe actions that ran" },
-      { slot: "steps", src: ghlSteps, w: 320, h: 642, front: true, alt: "Workflow built from custom Trello actions: create board, create label, create card" },
-    ],
+    shots: [{ slot: "logs", src: ghlLogs, w: 1440, h: 582, alt: "GoHighLevel execution logs showing custom Stripe actions that ran" }],
+  },
+  {
+    id: "ghl-automations",
+    short: "Triggers, campaigns and pipelines that connect GoHighLevel to outside tools and cut manual follow-ups.",
+    title: "GoHighLevel automations",
+    kind: "CRM automation · Integrations",
+    role: "Developer",
+    stack: ["GoHighLevel", "REST APIs", "Webhooks"],
+    overview: projectText("GHL Automations & Integrations"),
+    features: ["Triggers, campaigns and pipelines", "CRM workflows connected to external tools", "Trello steps that create a board, a label and a card"],
+    shots: [{ slot: "steps", src: ghlSteps, w: 320, h: 642, alt: "Workflow built from custom Trello actions: create board, create label, create card" }],
   },
   {
     id: "ghl-widgets",
@@ -116,9 +122,9 @@ export const PROJECT_DETAILS = [
       "Editable content, colours and layout",
       "One script tag to embed",
     ],
-    scene: [
+    shots: [
       { slot: "map", src: storeLive, w: 1145, h: 800, alt: "Store Locator widget: a location card beside a live street map" },
-      { slot: "editor", src: storeEditor, w: 480, h: 566, front: true, alt: "Widget editor choosing which details each location card shows" },
+      { slot: "editor", src: storeEditor, w: 480, h: 566, alt: "Widget editor choosing which details each location card shows" },
     ],
   },
   {
@@ -131,17 +137,30 @@ export const PROJECT_DETAILS = [
     overview: "Custom themes for GoHighLevel, applied with one click and tuned for the header, sidebar and buttons.",
     challenges: ["Restyling an interface the theme doesn't own, through injected scripts and CSS"],
     features: ["One-click theme switching", "Static or gradient colours for header, sidebar and buttons", "Themes including Golden Hour, Purple Dreams and Sunset Orange"],
-    scene: [{ slot: "themes", src: ghlThemes, w: 1200, h: 405, alt: "Theme picker with Default, Golden Hour Gradient, Purple Dreams and Sunset Orange themes" }],
+    shots: [{ slot: "themes", src: ghlThemes, w: 1200, h: 405, alt: "Theme picker with Default, Golden Hour Gradient, Purple Dreams and Sunset Orange themes" }],
+  },
+  {
+    id: "mobile-apps",
+    short: "iOS and Android apps that share one backend with the web product.",
+    title: "Mobile apps",
+    kind: "Mobile · iOS & Android",
+    role: "Developer",
+    stack: ["React Native", "Expo", "Flutter", "Node.js", "MongoDB"],
+    overview: projectText("Mobile App Development"),
+    features: ["React Native and Expo apps for iOS and Android", "The ProBusinessCloud app, in Flutter", "One Node.js and MongoDB backend shared with the web"],
+    shots: [
+      { slot: "phone-a", src: PBC.images.mobilePos, w: 600, h: 1298, alt: "ProBusinessCloud POS on a phone" },
+      { slot: "phone-b", src: PBC.images.mobileSales, w: 600, h: 1298, alt: "ProBusinessCloud sales on a phone" },
+    ],
   },
   {
     id: "business-websites",
+    short: "Responsive sites built from scratch, and stores and sites on Shopify and WordPress.",
     title: "Business websites",
     kind: "Websites · Shopify & WordPress",
     role: "Developer",
     stack: ["React", "Node.js", "MongoDB", "Shopify", "WordPress"],
-    overview: [PROJECTS.find((p) => p.title === "Custom Website Development")?.desc, PROJECTS.find((p) => p.title === "Shopify & WordPress Development")?.desc]
-      .filter(Boolean)
-      .join(" "),
+    overview: [projectText("Custom Website Development"), projectText("Shopify & WordPress Development")].filter(Boolean).join(" "),
     features: [
       "Responsive interfaces, REST APIs and database design",
       "Deployment on Vercel, Netlify and Render",
@@ -149,11 +168,13 @@ export const PROJECT_DETAILS = [
       "WordPress custom themes, plugins and performance tuning",
     ],
     note: "Client sites are shown on request.",
+    shots: [{ slot: "devices", src: websiteDevices, w: 640, h: 344, alt: "One responsive website on a laptop, a tablet and a phone" }],
   },
 ];
 
-// The four on the home page: one wide, two side by side, one wide.
-export const HOME_WORK = ["probusinesscloud", "ghl-apps", "ghl-widgets", "ghl-themes"].map((id) => PROJECT_DETAILS.find((p) => p.id === id));
+export const MAIN_PROJECT = PROJECT_DETAILS.find((p) => p.id === "probusinesscloud");
+export const SMALL_PROJECTS = PROJECT_DETAILS.filter((p) => p !== MAIN_PROJECT && p.status !== "soon");
+export const SOON_PROJECTS = PROJECT_DETAILS.filter((p) => p.status === "soon");
 
 // ---------------------------------------------------------------- Services
 export const SERVICES = [
@@ -228,14 +249,13 @@ export const JOBS = Object.values(
   }, {})
 );
 
-// Every tool here is from TAGS in content.js, only grouped.
-const pick = (...names) => names.filter((n) => TAGS.includes(n));
+// Tools named in content.js: TAGS plus the stacks of the projects and roles there.
 export const SKILLS = [
-  { group: "Frontend", items: pick("React.js", "Next.js", "Vue.js", "TypeScript", "TailwindCss", "Bootstrap") },
-  { group: "Backend", items: pick("Node.js", "Express.js", "REST APIs", "OAuth 2.0", "Webhooks") },
-  { group: "Data", items: pick("MongoDB Atlas") },
-  { group: "Platforms", items: pick("GoHighLevel", "WordPress") },
-  { group: "Deployment", items: pick("Render / Vercel / Netlify") },
+  { group: "Frontend", items: ["React.js", "Next.js", "Vue.js", "TypeScript", "TailwindCSS", "Bootstrap"] },
+  { group: "Backend", items: ["Node.js", "Express.js", "MongoDB Atlas", "REST APIs", "OAuth 2.0", "Webhooks"] },
+  { group: "Mobile", items: ["React Native", "Expo", "Flutter"] },
+  { group: "Platforms", items: ["GoHighLevel", "Shopify", "WordPress", "Stripe"] },
+  { group: "Deployment", items: ["Vercel", "Render", "Netlify"] },
 ];
 
 export const PROCESS = [
@@ -243,4 +263,17 @@ export const PROCESS = [
   { title: "Plan", text: "I map the data, screens and integrations, agree on scope and milestones, and flag risks before any code is written." },
   { title: "Build", text: "Short iterations you can see. Working software arrives early and often, and your feedback shapes each next step." },
   { title: "Deliver", text: "Deployment, handover and documentation, then support while the software meets real customers." },
+];
+
+// ---------------------------------------------------------------- FAQ
+// Answers repeat what the rest of the site already says. No prices or guarantees are listed because
+// none are published.
+export const FAQ = [
+  { q: "What kind of projects do you take on?", a: "Full-stack web apps on the MERN stack, custom SaaS, CRM and POS systems, GoHighLevel apps and automations, mobile apps, and business websites, custom-built or on Shopify and WordPress." },
+  { q: "How does a project start?", a: "With a conversation about how your business works today and where it gets stuck. Then I map the data, screens and integrations, and we agree on scope and milestones before any code is written." },
+  { q: "How much does a project cost, and how long does it take?", a: "Both depend on the scope, so I don't quote before understanding the work. Send me what you need and you'll get an estimate for your project, with milestones." },
+  { q: "Can you work with a system we already have?", a: "Yes. Connecting existing tools is a large part of what I do, through REST APIs, OAuth 2.0 and webhooks. Stripe, Trello and GoHighLevel are ones I have already worked with." },
+  { q: "Do you build custom GoHighLevel apps?", a: "Yes: marketplace apps, custom workflow actions, embeddable widgets, themes and CRM automations." },
+  { q: "Do you work with clients outside Pakistan?", a: "Yes. I'm based in Pakistan and work remotely. I usually reply within 24 hours." },
+  { q: "What happens after launch?", a: "I handle deployment, handover and documentation, then stay on for support while the software meets real customers." },
 ];

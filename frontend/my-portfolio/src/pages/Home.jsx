@@ -1,21 +1,23 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe, Layers, Store, Workflow } from "lucide-react";
 import portrait from "../assets/portrait-cutout.webp";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import AboutSummary from "../components/AboutSummary";
 import Reviews from "../components/Reviews";
 import ContactForm from "../components/ContactForm";
-import { ProjectCard } from "../components/Project";
+import ProjectCards from "../components/Project";
+import ProcessSteps from "../components/ProcessSteps";
+import Faq from "../components/Faq";
 import { Magnetic } from "../components/ui/magnetic";
 import StaggerText from "../components/ui/stagger-text";
 import { CONTACT_INFO, TAGS } from "../data/content";
-import { HOME_WORK, INTRO, SERVICES, pageHref } from "../data/site";
+import { EDUCATION, INTRO, JOBS, SERVICES, SKILLS, VENTURE, pageHref } from "../data/site";
 
-const WORK_SIZES = ["wide", "major", "minor", "wide"];
+const SERVICE_ICONS = { mern: Layers, saas: Store, ghl: Workflow, websites: Globe };
 const contact = (label) => CONTACT_INFO.find((c) => c.label === label);
 
-// Home follows the Charlotte reference section by section. Its blog section is left out: there are
-// no posts to show, and none are invented.
+// Home follows the Charlotte reference, with process, toolkit, experience and FAQ added. Its blog
+// section is left out: there are no posts to show, and none are invented.
 export default function Home() {
   return (
     <Layout current="home">
@@ -76,35 +78,45 @@ export default function Home() {
       {/* About */}
       <AboutSummary />
 
-      {/* Services */}
-      <section className="section svc-home" aria-labelledby="home-services-h">
-        <div className="wrap svc-home-grid">
-          <div className="svc-home-intro">
-            <h2 id="home-services-h" className="h2">
+      {/* Services: intro on the left, 2×2 cards on the right, the first in orange */}
+      <section className="section" aria-labelledby="home-services-h">
+        <div className="wrap svc2">
+          <Reveal as="div" className="svc2-intro">
+            <h2 id="home-services-h" className="svc2-title">
               Turning business problems into working software
             </h2>
+            <p className="muted">
+              Helping businesses run on systems built for the way they work: SaaS and POS platforms, CRM integrations and
+              fast websites.
+            </p>
             <a className="pill-go pill-go--dark" href={pageHref("services")}>
               All services
               <span className="go" aria-hidden="true">
                 <ArrowUpRight size={16} />
               </span>
             </a>
-          </div>
-          <ul className="svc-home-list">
-            {SERVICES.map((s) => (
-              <li key={s.id}>
-                <a href={`${pageHref("services")}#${s.id}`}>
-                  <span className="svc-home-name">{s.title}</span>
-                  <span className="svc-home-text">{s.short}</span>
-                </a>
-              </li>
-            ))}
+          </Reveal>
+          <ul className="svc2-grid">
+            {SERVICES.map((s, i) => {
+              const Icon = SERVICE_ICONS[s.id];
+              return (
+                <Reveal as="li" key={s.id} className={i === 0 ? "svc2-card is-accent" : "svc2-card"} delay={i * 0.06}>
+                  <a href={`${pageHref("services")}#${s.id}`}>
+                    <span className="svc2-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    <span className="svc2-name">{s.title}</span>
+                    <span className="svc2-text">{s.short}</span>
+                  </a>
+                </Reveal>
+              );
+            })}
           </ul>
         </div>
       </section>
 
       {/* Selected work */}
-      <section className="section" aria-labelledby="home-work-h">
+      <section className="section home-work" aria-labelledby="home-work-h">
         <div className="wrap">
           <div className="work-head">
             <h2 id="home-work-h" className="h2">
@@ -114,13 +126,74 @@ export default function Home() {
               All projects
             </a>
           </div>
-          <div className="work-grid">
-            {HOME_WORK.map((p, i) => (
-              <ProjectCard key={p.id} p={p} size={WORK_SIZES[i]} />
-            ))}
-          </div>
+          <ProjectCards />
         </div>
       </section>
+
+      <ProcessSteps />
+
+      {/* Toolkit */}
+      <section className="toolkit tone-dark" aria-labelledby="home-tools-h">
+        <div className="wrap toolkit-in">
+          <h2 id="home-tools-h" className="h2">
+            The toolkit
+          </h2>
+          <dl className="toolkit-grid">
+            {SKILLS.map((g) => (
+              <div key={g.group}>
+                <dt>{g.group}</dt>
+                {g.items.map((t) => (
+                  <dd key={t}>{t}</dd>
+                ))}
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section className="section" aria-labelledby="home-xp-h">
+        <div className="wrap">
+          <div className="work-head">
+            <h2 id="home-xp-h" className="h2">
+              Experience
+            </h2>
+            <a className="text-link" href={pageHref("experience")}>
+              Full experience
+            </a>
+          </div>
+          <ol className="hxp">
+            <li>
+              <p className="hxp-when">Now</p>
+              <h3 className="hxp-place">{VENTURE.place}</h3>
+              <div className="hxp-text">
+                <p>{VENTURE.title}</p>
+                <p className="muted">{VENTURE.note}</p>
+              </div>
+            </li>
+            {JOBS.map((j) => (
+              <li key={j.company + j.period}>
+                <p className="hxp-when">{j.period}</p>
+                <h3 className="hxp-place">{j.company}</h3>
+                <div className="hxp-text">
+                  <p>Developer</p>
+                  <p className="muted">Worked across {j.roles.map((r) => r.short).join(", ")}.</p>
+                </div>
+              </li>
+            ))}
+            <li>
+              <p className="hxp-when">Education</p>
+              <h3 className="hxp-place">{EDUCATION.place}</h3>
+              <div className="hxp-text">
+                <p>{EDUCATION.title}</p>
+                <p className="muted">{EDUCATION.note}</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <Faq />
 
       {/* Purpose band */}
       <section className="purpose" aria-labelledby="purpose-h">

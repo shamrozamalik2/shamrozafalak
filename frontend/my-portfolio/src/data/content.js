@@ -27,7 +27,6 @@ import ghlWidgetImg from "../assets/work/ghl-widget-store-locator.webp";
 import ghlWorkflowImg from "../assets/work/ghl-workflow-builder.webp";
 import ghlAppLogsImg from "../assets/work/ghl-app-execution-logs.webp";
 import ghlThemeImg from "../assets/work/ghl-theme-builder.webp";
-import mobileAppImg from "../assets/work/mobile-app-home.webp";
 import websiteImg from "../assets/work/custom-website-devices.webp";
 import shopifyImg from "../assets/work/shopify-local-store.webp";
 import customSoftwareImg from "../assets/work/custom-software.webp";
@@ -193,7 +192,7 @@ export const PROJECTS = [
     title: PBC.name,
     desc: PBC.summary,
     stack: PBC.tech,
-    image: PBC.images.dashboardMonth,
+    image: PBC.images.dashboard,
     link: { label: "Case study", href: PBC.path },
   },
   {
@@ -208,7 +207,7 @@ export const PROJECTS = [
     icon: Cloud,
     type: "SaaS",
     title: "SaaS Product Development",
-    image: PBC.images.posTerminal, // ProBusinessCloud POS terminal, one of the SaaS products built
+    image: PBC.images.reports, // ProBusinessCloud, one of the SaaS products built
     desc: "Multi-tenant SaaS products built end to end: authentication, subscription billing, role-based dashboards, and an API that grows with the customer base.",
     stack: ["React.js", "Node.js", "MongoDB", "Stripe"],
   },
@@ -224,7 +223,7 @@ export const PROJECTS = [
     icon: Smartphone,
     type: "Mobile app",
     title: "Mobile App Development",
-    image: mobileAppImg,
+    image: PBC.images.mobileSales,
     imageFit: "contain", // a tall phone screen: show it whole instead of cropping
     desc: "Cross-platform iOS and Android apps in React Native, sharing the same Node.js and MongoDB backend as the web product, from first screen to app-store release.",
     stack: ["React Native", "Expo", "Node.js", "MongoDB"],
