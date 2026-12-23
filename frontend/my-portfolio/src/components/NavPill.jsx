@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PAGES, pageHref } from "../data/site";
+import Logo from "./Logo";
 import LineHoverLink from "./ui/line-hover-link";
 
 // Site header, dark so it runs straight into the hero card. `current` is the id of the page being
@@ -30,7 +31,7 @@ export default function NavPill({ current }) {
     <header className={`bar tone-dark${scrolled && !open ? " is-floating" : ""}`}>
       <div className="wrap bar-in">
         <a href="/" className="mark" aria-current={current === "home" ? "page" : undefined} aria-label="Shamroza Falak, home">
-          Shamroza
+          <Logo />
         </a>
 
         <nav aria-label="Main" className="bar-nav">

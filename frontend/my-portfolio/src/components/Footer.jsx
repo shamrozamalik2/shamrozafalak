@@ -1,6 +1,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { CONTACT_INFO, SOCIALS } from "../data/content";
 import { INTRO, PAGES, pageHref } from "../data/site";
+import Logo from "./Logo";
 import SocialIcon from "./SocialIcon";
 import LineHoverLink from "./ui/line-hover-link";
 
@@ -31,7 +32,7 @@ export default function Footer() {
         <div className="foot-main">
           <div className="foot-brand">
             <a href="/" className="mark" aria-label="Shamroza Falak, home">
-              Shamroza
+              <Logo />
             </a>
             <p className="muted">{INTRO.role} and founder of ProBusinessCloud.</p>
             <ul className="foot-social">

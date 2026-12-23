@@ -6,7 +6,7 @@
  * Charlotte-style system: a warm off-white page, white cards, near-black type and a single orange accent; dark
  * surfaces (`.tone-dark`) for the hero card, the page heads and the footer. Every colour comes from
  * these tokens, so a section's tone is one class. One family, Schibsted Grotesk (the typeface in the
- * Charlotte reference), sets everything; italic Instrument Serif is for the wordmark only.
+ * Charlotte reference), sets everything; italic Instrument Serif is only for the review dialog.
  */
 @theme {
   --color-canvas: #F2F0EB;
@@ -113,7 +113,8 @@
   /* Header (dark, continuous with the hero card) */
   .bar { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px); }
   .bar-in { height: 72px; display: flex; align-items: center; gap: 36px; }
-  .mark { padding-block: 8px; font: italic 400 30px/1 var(--font-serif); letter-spacing: -0.01em; }
+  .mark { display: inline-flex; align-items: center; gap: 0.4em; padding-block: 5px; font: 600 24px/1 var(--font-display); letter-spacing: -0.04em; }
+  .mark-sun { flex: none; width: 1.42em; height: 1.42em; }
   .bar-in > nav { margin-left: auto; }
   .links { display: flex; gap: 32px; }
   .links a { padding-block: 8px; font: 500 14.5px/1 var(--font-display); color: var(--color-ink-2); transition: color .25s var(--ease-technical); }
@@ -783,7 +784,7 @@
   .foot-ghost:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
   .foot-main { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 40px clamp(40px, 8vw, 128px); padding-block: clamp(32px, 4vw, 52px); border-top: 1px solid var(--color-rule); }
   .foot-brand { display: grid; gap: 8px; align-content: start; }
-  .foot-brand .mark { justify-self: start; font-size: 38px; padding-block: 0 4px; }
+  .foot-brand .mark { justify-self: start; font-size: 32px; padding-block: 0 4px; }
   .foot-brand p { max-width: 26ch; font-size: 16px; line-height: 1.45; }
   .foot-label { margin-bottom: 12px; font: 500 15px/1.4 var(--font-display); color: var(--color-ink-2); }
   .foot-social { display: flex; gap: 10px; margin-top: 14px; }
