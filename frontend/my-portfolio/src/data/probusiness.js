@@ -15,19 +15,23 @@ import {
   Truck,
   Wallet,
 } from "lucide-react";
-import dashboardMonth from "../assets/pbc/dashboard-month.webp";
-import inventoryProducts from "../assets/pbc/inventory-products.webp";
+import dashboard from "../assets/pbc/dashboard.webp";
+import pos from "../assets/pbc/pos.webp";
+import offlinePos from "../assets/pbc/offline-pos.webp";
+import products from "../assets/pbc/products.webp";
+import barcodes from "../assets/pbc/barcodes.webp";
 import purchases from "../assets/pbc/purchases.webp";
 import customers from "../assets/pbc/customers.webp";
+import ledger from "../assets/pbc/ledger.webp";
 import reports from "../assets/pbc/reports.webp";
-import barcodes from "../assets/pbc/barcodes.webp";
-import posTerminal from "../assets/pbc/pos-terminal.webp";
-import mobileHome from "../assets/pbc/mobile-home.webp";
+import mobileDashboard from "../assets/pbc/mobile-dashboard.webp";
+import mobilePos from "../assets/pbc/mobile-pos.webp";
+import mobileSales from "../assets/pbc/mobile-sales.webp";
 
 // Everything on the ProBusinessCloud page comes from this file. Copy describes only what the
-// product brief states or what is visible in the real screenshots below. Screenshots show demo data,
-// and real customers' names and phone numbers are blurred in customers.webp.
-// To add a real screenshot for a placeholder section: import it above and set `image` on that item.
+// product brief states or what is visible in the screenshots below. The screenshots are the current
+// ones from probusinesscloud.com/screens (demo shop, demo data): 1600x1000 for the desktop, 600x1298
+// for the phone.
 
 export const PBC = {
   name: "ProBusinessCloud",
@@ -35,23 +39,22 @@ export const PBC = {
   tagline: "One Platform. Complete Business Control.",
   category: "SaaS · POS · Business management",
   role: "Founder & Full-Stack Developer",
-  platforms: "Web app & Flutter mobile app",
+  platforms: "Web, Windows, Android and iPhone",
   summary:
     "A POS and business management platform that brings sales, inventory, purchasing, customers, suppliers, staff and reporting into one system.",
   description:
     "ProBusinessCloud is a comprehensive POS and business management platform designed to help businesses streamline their daily operations. It provides tools for sales, inventory, purchasing, customer management, supplier management, employee management, reporting, and business analytics.",
   tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Flutter", "REST APIs"],
-  images: { dashboardMonth, posTerminal, mobileHome },
+  images: { dashboard, reports, mobileDashboard, mobilePos, mobileSales },
 };
 
-// The module groups exactly as they appear in the app's sidebar.
 export const PBC_MODULES = [
-  { group: "Inventory", items: ["Products", "Categories", "Brands", "Stock Adjust", "Product Barcode"] },
-  { group: "Transactions", items: ["POS / Billing", "Sales", "Purchases", "Expenses", "Returns"] },
-  { group: "Contacts", items: ["Customers", "Suppliers"] },
-  { group: "Analytics", items: ["Reports"] },
-  { group: "Operations", items: ["Manufacturing", "HR & Payroll", "Ledger", "Audit Trail"] },
-  { group: "System", items: ["Users", "Settings", "Roles"] },
+  { group: "Today", items: ["Overview", "POS / Billing"] },
+  { group: "Inventory", items: ["Products", "Categories & brands", "Stock", "Barcodes & labels"] },
+  { group: "Money", items: ["Sales", "Purchases", "Returns", "Expenses", "Ledger"] },
+  { group: "People", items: ["Customers", "Suppliers", "HR & Payroll"] },
+  { group: "Insights", items: ["Reports", "Audit trail"] },
+  { group: "Operations", items: ["Manufacturing", "Users", "Roles", "Settings"] },
 ];
 
 export const PBC_PROBLEMS = [
@@ -82,63 +85,79 @@ export const PBC_PROBLEMS = [
   },
 ];
 
-// Product showcase. `image` is a real screenshot; items without one render a labelled placeholder.
+// Product showcase: each item is one real screenshot.
 export const PBC_SHOWCASE = [
   {
     id: "dashboard",
     title: "Business dashboard",
-    image: dashboardMonth,
-    caption: "Dashboard, This Month view · demo data",
-    text: "The day at a glance: today's revenue, profit and orders, items low on stock, a month-to-date summary, and a sales chart you can switch between ranges.",
-    points: ["New Sale, Add Product and New Purchase from the top bar", "Top products and payment-method breakdown", "A daily revenue goal with progress"],
+    image: dashboard,
+    caption: "Overview, Month view · demo data",
+    text: "The whole business at a glance: today's goal and revenue, orders, profit, receivables and low stock, for one shop or all of them.",
+    points: ["Sales charted against the previous period", "New sale, collect dues and add product, one tap away", "Today, week, month, year or a custom range"],
   },
   {
     id: "pos",
     title: "POS & billing",
-    image: posTerminal,
-    caption: "POS terminal · demo data",
-    text: "A full-screen terminal built for the counter, with the cart always on the right and the next action on a key.",
-    points: ["Scan a barcode or search with F2", "Category filters and recently sold items", "Hold carts, add discounts and notes, charge with F9", "Out-of-stock and low-stock badges on products"],
+    image: pos,
+    caption: "Point of sale · demo data",
+    text: "A full-screen till built for the counter, with the current sale always on the right and the next action on a key.",
+    points: ["Scan a barcode or search with F2", "Category filters, sizes and recently sold items", "Hold a sale, discount by amount or percent, charge with F9", "Low-stock and out-of-stock marked on the product"],
+  },
+  {
+    id: "offline",
+    title: "Selling without internet",
+    image: offlinePos,
+    caption: "Point of sale while offline · demo data",
+    text: "When the connection drops, the till keeps going. Sales are saved on the device and synced once it is back online.",
+    points: ["The same POS screen, online or offline", "Everything saved on the device in the meantime"],
   },
   {
     id: "inventory",
     title: "Inventory management",
-    image: inventoryProducts,
+    image: products,
     caption: "Products · demo data",
-    text: "Every product with its price, cost, margin and stock, plus the totals that matter: product count, inventory value, and what's low or out of stock.",
-    points: ["Search by name, SKU or barcode", "Filter by category, brand, stock level and status", "List or grid view, with a column picker", "Import, export and bulk price changes"],
+    text: "Every product with its price, cost, margin and stock, plus the totals that matter: stock value, what's low and what's out.",
+    points: ["Search by name, SKU or barcode", "Size and colour variants", "Filter by category, brand and stock level", "List or grid view, with export"],
   },
   {
     id: "barcodes",
     title: "Barcode labels & printing",
     image: barcodes,
-    caption: "Product barcodes · demo data",
-    text: "Generate a barcode for any product, save it to the product, and print as many labels as you need.",
-    points: ["Generate and save barcodes per product", "Set the label count, or bulk-print for many products", "System, Bluetooth or network printers, with a test print"],
+    caption: "Barcodes & labels · demo data",
+    text: "Pick products or single variants, set how many copies, and print price tags with a preview of the label.",
+    points: ["Label templates and paper sizes", "Add one variant or all of them", "Scan the printed label at the POS"],
   },
   {
     id: "purchases",
     title: "Purchase management",
     image: purchases,
-    caption: "Purchases · demo data",
-    text: "Incoming stock recorded against suppliers, with each purchase's total, the amount still due and its status.",
-    points: ["Totals for received, ordered and returned purchases", "Search by reference or supplier", "Filter by supplier and status, then export"],
+    caption: "Purchases, Year view · demo data",
+    text: "Incoming stock recorded against suppliers, with each purchase's total, what has been paid and what is still due.",
+    points: ["Draft, ordered, received and cancelled purchases", "Total owed to suppliers", "Search by reference, supplier or item"],
   },
   {
     id: "contacts",
-    title: "Customer & supplier management",
+    title: "Customers & credit",
     image: customers,
-    caption: "Customers · demo data, names and phone numbers blurred",
-    text: "Customers and suppliers as proper records: groups, sales and purchase counts, and outstanding balances.",
-    points: ["Active, inactive and with-balance totals", "CSV import and export", "Walk-in or saved customer chosen at checkout"],
+    caption: "Customers · demo data",
+    text: "Customer records with their group, balance, credit limit and loyalty points, so it's clear who owes what.",
+    points: ["Total receivable, and who is over their limit", "Retail, wholesale and VIP groups", "CSV export"],
+  },
+  {
+    id: "ledger",
+    title: "Ledger & accounts",
+    image: ledger,
+    caption: "Ledger & accounts, Month view · demo data",
+    text: "Cash position, receivables, payables and net profit, kept in the same system that records the sales.",
+    points: ["Cash book, journal and trial balance", "P&L and balance sheet", "Cash in against cash out, by account"],
   },
   {
     id: "reports",
     title: "Reports & analytics",
     image: reports,
-    caption: "Reports & Analytics, This Year view · demo data",
-    text: "Business performance across every operation: revenue, gross profit and margin, orders and outstanding amounts, with daily sales charted against what was collected.",
-    points: ["Overview, Sales, Inventory, Purchases, P&L, Staff and FBR/GST tabs", "Preset ranges or exact dates, compared with the prior period", "Revenue by payment method, inventory health, CSV export"],
+    caption: "Reports, Month view · demo data",
+    text: "Revenue, gross profit, orders and outstanding amounts, compared with the previous period.",
+    points: ["Sales, inventory, purchases, P&L, staff and FBR/GST tabs", "Revenue by payment method", "Print or export to CSV"],
   },
 ];
 
@@ -158,23 +177,23 @@ export const PBC_FEATURES = [
 ];
 
 export const PBC_ARCHITECTURE = [
-  { layer: "Clients", items: [{ name: "Web app", tech: "React.js" }, { name: "Mobile app", tech: "Flutter" }] },
+  { layer: "Clients", items: [{ name: "Web app", tech: "React.js" }, { name: "Windows app", tech: "Electron" }, { name: "Mobile app", tech: "Flutter" }] },
   { layer: "API", items: [{ name: "REST API", tech: "Node.js · Express.js" }] },
   { layer: "Data", items: [{ name: "Database", tech: "MongoDB" }] },
 ];
 
 export const PBC_MOBILE_POINTS = [
-  "Today's revenue, profit and pending amount, marked Live",
-  "Orders, profit and low-stock count as quick cards",
-  "Sales analysis for today, 7 days, month, year or a custom range",
-  "A scanner one tap away on the home screen",
-  "Tabs for Home, Sales, POS, Printer and Settings",
+  "Today's goal, revenue and orders on the first screen",
+  "New sale, collect dues and add product as quick actions",
+  "A POS with search, a barcode scanner and the cart",
+  "Sales, collected and outstanding amounts for any period",
+  "One shop or all shops, from the same switch",
 ];
 
 export const PBC_CONTRIBUTION = [
   { icon: Layers, title: "Full-stack SaaS development", text: "Took the product from idea to a working platform as its founder." },
   { icon: LayoutDashboard, title: "Frontend architecture", text: "The React web app: dashboard, POS terminal and every module screen." },
-  { icon: ChartLine, title: "Backend API development", text: "The Node.js and Express REST API that both the web and mobile apps use." },
+  { icon: ChartLine, title: "Backend API development", text: "The Node.js and Express REST API that the apps share." },
   { icon: Database, title: "Database integration", text: "MongoDB behind every module, from products and stock to sales, purchases and staff." },
   { icon: Smartphone, title: "Mobile application", text: "The Flutter app for checking the business and selling from a phone." },
   { icon: ClipboardList, title: "Business workflows", text: "Real shop processes, from sale and return to purchase, payroll and audit trail." },
