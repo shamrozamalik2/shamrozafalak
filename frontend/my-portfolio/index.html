@@ -4,31 +4,34 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shamroza Falak · MERN &amp; GoHighLevel Developer</title>
-    <meta name="description" content="Shamroza Falak builds MERN stack apps, GoHighLevel marketplace apps and integrations." />
-    <meta name="theme-color" content="#0A0C0E" />
+    <title>Shamroza Falak · MERN Stack Developer &amp; Founder of ProBusinessCloud</title>
+    <meta name="description" content="Shamroza Falak is a full-stack MERN developer building SaaS products, POS and CRM systems, and GoHighLevel apps and integrations." />
+    <link rel="canonical" href="https://www.shamrozafalak.com/" />
+    <meta name="theme-color" content="#0E0E0E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shamroza Falak" />
+    <meta property="og:title" content="Shamroza Falak · MERN Stack Developer &amp; Founder of ProBusinessCloud" />
+    <meta property="og:description" content="Shamroza Falak is a full-stack MERN developer building SaaS products, POS and CRM systems, and GoHighLevel apps and integrations." />
+    <meta property="og:url" content="https://www.shamrozafalak.com/" />
+    <meta property="og:image" content="https://www.shamrozafalak.com/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Static hosting serves this page for any unknown path, including "/about" without its
+      // trailing slash. Send known page paths to their real folder before anything renders.
+      (function () {
+        var m = location.pathname.match(/^\/(about|projects|services|experience|contact|work\/probusinesscloud)$/);
+        if (m) location.replace("/" + m[1] + "/" + location.search + location.hash);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
-      />
-    </noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;display=swap" /></noscript>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript><p style="padding:24px;font-family:sans-serif">This site needs JavaScript. Email: shamrozascode@gmail.com</p></noscript>
+    <script type="module" src="/src/entries/home.jsx"></script>
   </body>
 </html>

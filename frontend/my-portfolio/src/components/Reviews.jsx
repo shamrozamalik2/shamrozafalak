@@ -17,14 +17,14 @@ function ReviewCard({ review }) {
       <div className="flex items-center justify-between gap-3">
       <div className="flex gap-1" aria-label={`${review.rating} out of 5`}>
         {Array.from({ length: 5 }).map((_, i) => (
-          <Star key={i} size={13} className={i < review.rating ? "fill-lime text-lime" : "text-hair-strong"} />
+          <Star key={i} size={13} className={i < review.rating ? "fill-clay text-clay" : "text-rule-strong"} />
         ))}
       </div>
         {review.sample && <span className="review-tag">Sample</span>}
       </div>
-      <blockquote className="text-[15px] leading-relaxed text-ink">“{review.quote}”</blockquote>
-      <figcaption className="mt-auto pt-4 border-t border-hair">
-        <span className="block font-display text-lg font-bold tracking-tight">{review.name}</span>
+      <blockquote>“{review.quote}”</blockquote>
+      <figcaption>
+        <span className="review-name">{review.name}</span>
         {review.role && <span className="label">{review.role}</span>}
       </figcaption>
     </figure>
@@ -64,24 +64,26 @@ export default function Reviews() {
     <section id="reviews" className="section" aria-labelledby="reviews-h">
       <div className="wrap">
         <Reveal className="sec-head">
-          <p className="eyebrow">Reviews</p>
+          <p className="eyebrow">
+            <span className="n">04</span> Testimonials
+          </p>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="reviews-h" data-split className="h2 max-w-[18ch]">
-              What clients say.
+            <h2 id="reviews-h" className="h2">
+              Words from clients
             </h2>
             <button type="button" onClick={() => setModalOpen(true)} className="btn">
-              <MessageSquarePlus size={15} className="text-violet" /> Share your experience
+              <MessageSquarePlus size={16} aria-hidden="true" /> Share your experience
             </button>
           </div>
         </Reveal>
 
         {status === "ready" && reviews.length === 0 && (
-          <p className="text-ink-2 border-t border-hair pt-6">
+          <p className="text-ink-2 border-t border-rule pt-6">
             No reviews yet. Worked with me? Be the first to share how the project went.
           </p>
         )}
         {status === "error" && (
-          <p className="text-ink-2 border-t border-hair pt-6">
+          <p className="text-ink-2 border-t border-rule pt-6">
             Reviews couldn't load right now. Refresh the page to try again.
           </p>
         )}

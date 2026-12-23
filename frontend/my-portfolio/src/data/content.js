@@ -35,11 +35,10 @@ import chromeExtImg from "../assets/work/chrome-extensions.webp";
 
 export const NAV_LINKS = [
   { id: "about", label: "About" },
-  { id: "projects", label: "Work" },
-  { id: "experience", label: "Experience" },
+  { id: "work", label: "Work" },
   { id: "expertise", label: "Expertise" },
-  { id: "reviews", label: "Reviews" },
-  { id: "contact", label: "Contact" },
+  { id: "experience", label: "Experience" },
+  { id: "process", label: "Process" },
 ];
 
 export const STATS = [

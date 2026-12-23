@@ -1,30 +1,62 @@
-import { motion, useScroll } from "framer-motion";
-import { NAV_LINKS } from "../data/content";
+import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { PAGES, pageHref } from "../data/site";
+import LineHoverLink from "./ui/line-hover-link";
 
-// `base` is "/" on other pages, so section links lead back to the home page.
-export default function NavPill({ base = "" }) {
-  const { scrollYProgress } = useScroll();
+// Site header, dark so it runs straight into the hero card. `current` is the id of the page being
+// shown; its link gets aria-current="page".
+export default function NavPill({ current }) {
+  const [open, setOpen] = useState(false);
+  const links = PAGES.filter((p) => p.id !== "home" && p.id !== "contact");
+
+  // Close the phone menu with Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav className="bar" aria-label="Main">
-      <div className="bar-in">
-        <a href={base || "#top"} className="mark">
-          Shamroza<i>.</i>
+    <header className="bar tone-dark">
+      <div className="wrap bar-in">
+        <a href="/" className="mark" aria-current={current === "home" ? "page" : undefined} aria-label="Shamroza Falak, home">
+          Shamroza
         </a>
 
-        <ul className="links">
-          {NAV_LINKS.map((l) => (
-            <li key={l.id}>
-              <a href={`${base}#${l.id}`}>{l.label}</a>
-            </li>
-          ))}
-        </ul>
+        <nav aria-label="Main" className="bar-nav">
+          <ul className="links">
+            {links.map((p) => (
+              <li key={p.id}>
+                <LineHoverLink href={p.href} aria-current={current === p.id ? "page" : undefined}>
+                  {p.label}
+                </LineHoverLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <a href={`${base}#contact`} className="btn" data-magnetic>
-          Hire me
+        <a href={pageHref("contact")} className="pill-go bar-cta" aria-current={current === "contact" ? "page" : undefined}>
+          Get in touch
+          <span className="go" aria-hidden="true">
+            <ArrowUpRight size={16} />
+          </span>
         </a>
+
+        <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-panel" onClick={() => setOpen((v) => !v)}>
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
-      <motion.span className="bar-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
-    </nav>
+
+      {open && (
+        <nav id="menu-panel" className="wrap menu-panel" aria-label="Main (mobile)">
+          {PAGES.map((p) => (
+            <a key={p.id} href={p.href} aria-current={current === p.id ? "page" : undefined}>
+              {p.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }

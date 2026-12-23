@@ -1,8 +1,5 @@
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
-import MotionLayer from "../components/MotionLayer";
-import Cursor from "../components/Cursor";
-import NavPill from "../components/NavPill";
-import Footer from "../components/Footer";
+import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import { BrowserFrame, PhoneFrame } from "../components/DeviceFrames";
 import {
@@ -23,7 +20,7 @@ function SectionHead({ eyebrow, title, id, children }) {
   return (
     <Reveal className="sec-head">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id} data-split className="h2 max-w-[22ch]">
+      <h2 id={id} className="h2 max-w-[22ch]">
         {title}
       </h2>
       {children && <p className="lede">{children}</p>}
@@ -36,7 +33,7 @@ function Hero() {
     <section id="top" className="cs-hero" aria-labelledby="cs-title">
       <div className="wrap">
         <Reveal className="cs-hero-copy">
-          <a href="/#projects" className="cs-back label">
+          <a href="/projects/" className="cs-back label">
             <ArrowLeft size={14} aria-hidden="true" /> Portfolio
           </a>
           <p className="eyebrow">Case study · {PBC.category}</p>
@@ -72,7 +69,7 @@ function Hero() {
                 <a className="btn btn-solid" href="#showcase">
                   Explore project <ArrowDown size={14} aria-hidden="true" />
                 </a>
-                <a className="btn" href="/#projects">
+                <a className="btn" href="/projects/">
                   <ArrowLeft size={14} aria-hidden="true" /> Back to portfolio
                 </a>
               </div>
@@ -315,15 +312,15 @@ function FinalCta() {
     <section className="section cs-cta" aria-labelledby="cs-cta">
       <Reveal className="wrap cs-cta-in">
         <p className="eyebrow">Next project</p>
-        <h2 id="cs-cta" data-split className="cs-cta-title">
+        <h2 id="cs-cta" className="cs-cta-title">
           Have a business software idea?
         </h2>
         <p className="lede">Let's turn your business idea into a powerful digital solution.</p>
         <div className="btns">
-          <a className="btn btn-solid" href="/#contact">
+          <a className="btn btn-solid" href="/contact/">
             Let's work together <ArrowRight size={14} aria-hidden="true" />
           </a>
-          <a className="btn" href="/#projects">
+          <a className="btn" href="/projects/">
             More work
           </a>
         </div>
@@ -334,22 +331,16 @@ function FinalCta() {
 
 export default function ProBusinessCloudPage() {
   return (
-    <>
-      <MotionLayer />
-      <Cursor />
-      <NavPill base="/" />
-      <main>
-        <Hero />
-        <Overview />
-        <ProblemSolution />
-        <Showcase />
-        <Mobile />
-        <Features />
-        <Architecture />
-        <Contribution />
-        <FinalCta />
-      </main>
-      <Footer base="/" />
-    </>
+    <Layout current="projects">
+      <Hero />
+      <Overview />
+      <ProblemSolution />
+      <Showcase />
+      <Mobile />
+      <Features />
+      <Architecture />
+      <Contribution />
+      <FinalCta />
+    </Layout>
   );
 }

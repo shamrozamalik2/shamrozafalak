@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
+
 const page = (p) => fileURLToPath(new URL(p, import.meta.url))
 
 // https://vite.dev/config/
@@ -11,14 +12,19 @@ export default defineConfig({
   server: {
     proxy: { "/api": "http://localhost:4000" },
   },
-  // Two HTML pages: the portfolio, and the ProBusinessCloud case study at /work/probusinesscloud/.
-  // Each gets its own <title> and meta tags, so search engines read them without running JavaScript.
+  // One HTML file per page, so every URL (and a refresh on it) is served directly by static hosting,
+  // and each page carries its own <title> and meta tags in the HTML.
   build: {
     rollupOptions: {
       input: {
         main: page('./index.html'),
+        about: page('./about/index.html'),
+        projects: page('./projects/index.html'),
+        services: page('./services/index.html'),
+        experience: page('./experience/index.html'),
+        contact: page('./contact/index.html'),
         probusinesscloud: page('./work/probusinesscloud/index.html'),
       },
     },
   },
-});
+})

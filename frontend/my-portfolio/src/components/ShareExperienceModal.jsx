@@ -55,7 +55,7 @@ export default function ShareExperienceModal({ open, onClose, onCreated }) {
           aria-modal="true"
           aria-labelledby="review-dialog-h"
         >
-          <div className="absolute inset-0 bg-ground/85 backdrop-blur-sm" onClick={handleClose} />
+          <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={handleClose} />
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -76,8 +76,8 @@ export default function ShareExperienceModal({ open, onClose, onCreated }) {
 
             {done ? (
               <div className="text-center py-8">
-                <CircleCheck size={36} className="mx-auto text-lime mb-4" />
-                <h3 id="review-dialog-h" className="font-display text-2xl font-bold tracking-tight mb-2">
+                <CircleCheck size={36} className="mx-auto text-olive mb-4" />
+                <h3 id="review-dialog-h" className="font-serif text-4xl mb-2">
                   Thank you!
                 </h3>
                 <p className="text-ink-2 text-sm mb-8">Your review is live and has joined the others on the page.</p>
@@ -88,7 +88,7 @@ export default function ShareExperienceModal({ open, onClose, onCreated }) {
             ) : (
               <>
                 <p className="eyebrow">Share your experience</p>
-                <h3 id="review-dialog-h" className="font-display text-2xl font-bold tracking-tight mt-3 mb-1">
+                <h3 id="review-dialog-h" className="font-serif text-4xl mt-3 mb-1">
                   Leave a review
                 </h3>
                 <p className="text-sm text-ink-2 mb-7">Worked with me on a project? I'd love to hear how it went.</p>
@@ -152,7 +152,7 @@ export default function ShareExperienceModal({ open, onClose, onCreated }) {
                         >
                           <Star
                             size={22}
-                            className={n <= (hoverRating || rating) ? "fill-lime text-lime" : "text-hair-strong"}
+                            className={n <= (hoverRating || rating) ? "fill-clay text-clay" : "text-rule-strong"}
                           />
                         </button>
                       ))}
