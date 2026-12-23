@@ -10,18 +10,15 @@ export default function Services() {
   return (
     <Layout current="services">
       <PageHead
-        index="04"
-        name="Services"
         title={{ before: "Four kinds of work, done ", em: "properly." }}
         lede="Each one is something I've built in production. Pick the one closest to your problem, or tell me about it and we'll work out the right shape together."
       />
 
       <section className="section section--flush" aria-label="Services">
         <div className="wrap">
-          {SERVICES.map((s, i) => (
+          {SERVICES.map((s) => (
             <article key={s.id} id={s.id} className="svc" aria-labelledby={`svc-${s.id}`}>
               <Reveal as="div" className="svc-head">
-                <span className="svc-num">{pad(i + 1)}</span>
                 <h2 id={`svc-${s.id}`} className="svc-name">
                   {s.title}
                 </h2>
@@ -44,7 +41,7 @@ export default function Services() {
                       Related work
                     </h3>
                     <a className="text-link" href={`${pageHref("projects")}#${s.work}`}>
-                      {workTitle(s.work)} →
+                      {workTitle(s.work)}
                     </a>
                   </div>
                 </div>
@@ -58,11 +55,8 @@ export default function Services() {
         <div className="wrap">
           <div className="sec-head-split">
             <div>
-              <p className="eyebrow">
-                <span className="n">05</span> Process
-              </p>
               <h2 id="process-h" className="h2">
-                How a project <em>moves.</em>
+                How a project moves.
               </h2>
             </div>
             <p className="lede">Four steps, in order. Each one ends with something you can see before the next begins.</p>

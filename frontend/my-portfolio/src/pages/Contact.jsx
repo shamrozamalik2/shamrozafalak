@@ -36,8 +36,6 @@ export default function Contact() {
   return (
     <Layout current="contact">
       <PageHead
-        index="06"
-        name="Contact"
         title={{ before: "Tell me what you're ", em: "building." }}
         lede="Freelance projects, full-time roles and collaborations. Send a few lines about the problem; I reply within 24 hours."
       />
@@ -60,7 +58,7 @@ export default function Contact() {
               {SOCIALS.map((s) => (
                 <li key={s.key}>
                   <a href={s.link} target="_blank" rel="noopener noreferrer" className="text-link">
-                    {s.label} ↗
+                    {s.label}
                   </a>
                 </li>
               ))}
