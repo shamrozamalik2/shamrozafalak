@@ -1,6 +1,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { CONTACT_INFO, SOCIALS } from "../data/content";
 import { INTRO, PAGES, pageHref } from "../data/site";
+import SocialIcon from "./SocialIcon";
 import LineHoverLink from "./ui/line-hover-link";
 
 const contact = (label) => CONTACT_INFO.find((c) => c.label === label);
@@ -33,6 +34,15 @@ export default function Footer() {
               Shamroza
             </a>
             <p className="muted">{INTRO.role} and founder of ProBusinessCloud.</p>
+            <ul className="foot-social">
+              {SOCIALS.map((s) => (
+                <li key={s.key}>
+                  <a href={s.link} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}>
+                    <SocialIcon name={s.key} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav className="foot-pages" aria-label="Footer">
@@ -45,19 +55,6 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-
-          <div className="foot-follow">
-            <p className="foot-label">Follow</p>
-            <ul>
-              {SOCIALS.map((s) => (
-                <li key={s.key}>
-                  <LineHoverLink href={s.link} target="_blank" rel="noopener noreferrer">
-                    {s.label}
-                  </LineHoverLink>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           <div className="foot-contact">
             <p className="foot-label">Contact</p>

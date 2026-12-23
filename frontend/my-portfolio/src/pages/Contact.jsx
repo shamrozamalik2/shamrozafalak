@@ -4,6 +4,7 @@ import PageHead from "../components/PageHead";
 import Reveal from "../components/Reveal";
 import { CONTACT_INFO, SOCIALS } from "../data/content";
 import ContactForm from "../components/ContactForm";
+import SocialIcon from "../components/SocialIcon";
 
 const contact = (label) => CONTACT_INFO.find((c) => c.label === label);
 const email = contact("Email");
@@ -58,6 +59,7 @@ export default function Contact() {
               {SOCIALS.map((s) => (
                 <li key={s.key}>
                   <a href={s.link} target="_blank" rel="noopener noreferrer" className="text-link">
+                    <SocialIcon name={s.key} size={18} />
                     {s.label}
                   </a>
                 </li>

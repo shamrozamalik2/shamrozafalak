@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PAGES, pageHref } from "../data/site";
 import LineHoverLink from "./ui/line-hover-link";
 
@@ -52,8 +52,8 @@ export default function NavPill({ current }) {
           </span>
         </a>
 
-        <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-panel" onClick={() => setOpen((v) => !v)}>
-          {open ? "Close" : "Menu"}
+        <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu-panel" onClick={() => setOpen((v) => !v)}>
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </div>
 
