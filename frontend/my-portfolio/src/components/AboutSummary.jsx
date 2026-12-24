@@ -14,7 +14,7 @@ export default function AboutSummary({ full = false, headingId = "about-h" }) {
     <section className="section" aria-labelledby={headingId}>
       <div className="wrap about2">
         <Reveal as="div" className="about2-photo">
-          <img src={deskPhoto} alt="Shamroza typing at her desk, code on one screen and the LevelUp logo on another" loading="lazy" width="1000" height="1000" />
+          <img src={deskPhoto} alt="Shamroza Falak typing at her desk, code on one screen and the LevelUp logo on another" loading="lazy" width="1000" height="1000" />
         </Reveal>
 
         <div className="about2-copy">

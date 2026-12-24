@@ -19,7 +19,7 @@ const canPin = () => window.matchMedia(PIN_QUERY).matches;
 // scroll and the sun rises behind them.
 export default function PbcShowcase() {
   const ref = useRef(null);
-  const pinned = useSyncExternalStore(subscribe, canPin);
+  const pinned = useSyncExternalStore(subscribe, canPin, () => false);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const sunY = useTransform(scrollYProgress, [0, 1], ["38%", "-14%"]);

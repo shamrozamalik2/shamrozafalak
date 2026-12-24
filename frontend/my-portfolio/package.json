@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr seo/render.jsx --outDir dist-ssr && node seo/prerender.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -14,12 +14,15 @@ const EASE = [0.22, 1, 0.36, 1];
 // Actions from the execution log of the GoHighLevel Stripe app (assets/work/ghl-logs-table.webp).
 const LOG = ["Create Subscription", "Retrieve Customer By Email", "Add to workflow"];
 
+// The build renders this page without a window, before any scrolling.
+const isWide = () => typeof window !== "undefined" && window.innerWidth > 900;
+
 // A piece of real work floating beside the portrait. `depth` sets how far it follows the pointer and
 // how fast it leaves as you scroll. On phones and tablets the pieces keep close to the photo, clear of
 // the text below it, and drift on their own (CSS), as there is no pointer to follow. Decorative.
 function Float({ className, depth, px, py, scroll, delay, children }) {
   const x = useTransform(px, (v) => v * depth);
-  const y = useTransform([py, scroll], ([p, s]) => p * depth - s * depth * (window.innerWidth > 900 ? 9 : 1.5));
+  const y = useTransform([py, scroll], ([p, s]) => p * depth - s * depth * (isWide() ? 9 : 1.5));
   return (
     <motion.div className={`hero-float ${className}`} style={{ x, y }}>
       <motion.div className="hf-in" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease: EASE, delay }}>
@@ -57,7 +60,7 @@ export default function Hero() {
               className="hero-photo"
               style={reduced ? { x: "-50%" } : { x: "-50%", y: photoY }}
               src={portrait}
-              alt=""
+              alt="Shamroza Falak, full-stack MERN developer"
               width="543"
               height="542"
               fetchPriority="high"
