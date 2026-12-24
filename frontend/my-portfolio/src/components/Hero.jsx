@@ -2,6 +2,8 @@ import { useRef } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import portrait from "../assets/portrait-cutout.webp";
+// assets/pbc/mobile-pos.webp set in an iPhone frame, with a status bar and Dynamic Island.
+import iphonePos from "../assets/pbc/iphone-pos.webp";
 import Reveal from "./Reveal";
 import { Magnetic } from "./ui/magnetic";
 import StaggerText from "./ui/stagger-text";
@@ -80,7 +82,7 @@ export default function Hero() {
               <img src={PBC.images.dashboard} alt="" width="1600" height="1000" />
             </Float>
             <Float className="hf-phone" depth={46} delay={0.65} {...float}>
-              <img src={PBC.images.mobilePos} alt="" width="600" height="1298" />
+              <img src={iphonePos} alt="" width="400" height="829" />
             </Float>
           </div>
 
