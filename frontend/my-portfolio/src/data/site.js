@@ -228,7 +228,7 @@ export const SERVICES = [
 export const ABOUT = {
   statement: { before: "I build the systems businesses ", em: "rely on", after: " to scale." },
   story: [
-    "I'm a full-stack MERN developer based in Pakistan, working remotely with clients, and the founder of ProBusinessCloud, a POS and business management platform.",
+    "I'm Shamroza Falak, a full-stack MERN developer based in Pakistan, working remotely with clients, and the founder of ProBusinessCloud, a POS and business management platform.",
     "I started building full-stack apps and GoHighLevel integrations as a Software Engineering student at NUML. From 2023 to 2026 I worked at LevelUp Marketplace Software House, building MERN applications, GoHighLevel marketplace apps and automations, mobile apps and client websites.",
   ],
   approach:

@@ -14,3 +14,9 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## SEO
+
+- `seo/pages.js` holds the site address, every page's title and description, and the facts about Shamroza that go to Google as structured data.
+- `npm run build` writes these into each page, creates `robots.txt` and `sitemap.xml`, and prerenders the page content so it can be read without JavaScript.
+- When `www.shamrozafalak.com` opens, change `SITE_URL` in `seo/pages.js` to it.
